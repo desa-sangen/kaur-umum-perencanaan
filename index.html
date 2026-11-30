@@ -104,7 +104,7 @@
 
     <!-- ==================== 1. TAB AGENDA SURAT ==================== -->
     <section id="panel-surat" class="tab-panel space-y-5">
-      <div class="no-print rounded-2xl bg-white/90 backdrop-blur border border-slate-200/80 p-6 shadow-lg">
+      <div id="card-form-surat" class="no-print rounded-2xl bg-white/90 backdrop-blur border border-slate-200/80 p-6 shadow-lg transition">
         <h2 id="judul-form-surat" class="text-lg font-bold bg-gradient-to-r from-teal-700 to-indigo-700 bg-clip-text text-transparent mb-4">
           Catat Surat Masuk / Keluar
         </h2>
@@ -144,10 +144,10 @@
             <textarea id="surat-perihal" rows="2" placeholder="Ringkasan isi surat..." required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none"></textarea>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button type="submit" class="rounded-xl bg-gradient-to-r from-teal-600 via-sky-600 to-indigo-600 hover:from-teal-700 hover:to-indigo-700 text-white text-sm font-bold px-5 py-2.5 shadow transition">
+            <button type="submit" id="btn-submit-surat" class="cursor-pointer rounded-xl bg-gradient-to-r from-teal-600 via-sky-600 to-indigo-600 hover:from-teal-700 hover:to-indigo-700 text-white text-sm font-bold px-5 py-2.5 shadow transition">
               Simpan Agenda Surat
             </button>
-            <button type="button" id="batal-surat" class="hidden rounded-xl bg-slate-500 hover:bg-slate-600 text-white text-sm font-bold px-4 py-2.5 transition">
+            <button type="button" id="batal-surat" class="cursor-pointer hidden rounded-xl bg-slate-500 hover:bg-slate-600 text-white text-sm font-bold px-4 py-2.5 transition">
               Batal Edit
             </button>
           </div>
@@ -200,7 +200,7 @@
 
     <!-- ==================== 2. TAB RKPDES ==================== -->
     <section id="panel-rkp" class="tab-panel hidden space-y-5">
-      <div class="no-print rounded-2xl bg-white/90 backdrop-blur border border-slate-200/80 p-6 shadow-lg">
+      <div id="card-form-rkp" class="no-print rounded-2xl bg-white/90 backdrop-blur border border-slate-200/80 p-6 shadow-lg transition">
         <h2 id="judul-form-rkp" class="text-lg font-bold bg-gradient-to-r from-teal-700 to-indigo-700 bg-clip-text text-transparent mb-4">
           Input Rencana Kegiatan RKPDes
         </h2>
@@ -254,10 +254,10 @@
             Perkiraan Total Biaya: <strong id="rkp-preview" class="text-sky-800">Rp 0</strong>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button type="submit" class="rounded-xl bg-gradient-to-r from-teal-600 via-sky-600 to-indigo-600 text-white text-sm font-bold px-5 py-2.5 shadow">
+            <button type="submit" id="btn-submit-rkp" class="cursor-pointer rounded-xl bg-gradient-to-r from-teal-600 via-sky-600 to-indigo-600 text-white text-sm font-bold px-5 py-2.5 shadow">
               Simpan Kegiatan RKPDes
             </button>
-            <button type="button" id="batal-rkp" class="hidden rounded-xl bg-slate-500 text-white text-sm font-bold px-4 py-2.5">
+            <button type="button" id="batal-rkp" class="cursor-pointer hidden rounded-xl bg-slate-500 text-white text-sm font-bold px-4 py-2.5">
               Batal Edit
             </button>
           </div>
@@ -304,7 +304,7 @@
 
     <!-- ==================== 3. TAB INVENTARIS ASET ==================== -->
     <section id="panel-inventaris" class="tab-panel hidden space-y-5">
-      <div class="no-print rounded-2xl bg-white/90 backdrop-blur border border-slate-200/80 p-6 shadow-lg">
+      <div id="card-form-aset" class="no-print rounded-2xl bg-white/90 backdrop-blur border border-slate-200/80 p-6 shadow-lg transition">
         <h2 id="judul-form-aset" class="text-lg font-bold bg-gradient-to-r from-teal-700 to-indigo-700 bg-clip-text text-transparent mb-4">
           Input Inventaris Aset Desa
         </h2>
@@ -364,10 +364,10 @@
             <textarea id="aset-ket" rows="2" placeholder="Luas / ukuran / lokasi / catatan tambahan..." class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"></textarea>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button type="submit" class="rounded-xl bg-gradient-to-r from-teal-600 via-sky-600 to-indigo-600 text-white text-sm font-bold px-5 py-2.5 shadow">
+            <button type="submit" id="btn-submit-aset" class="cursor-pointer rounded-xl bg-gradient-to-r from-teal-600 via-sky-600 to-indigo-600 text-white text-sm font-bold px-5 py-2.5 shadow">
               Simpan Inventaris Aset
             </button>
-            <button type="button" id="batal-aset" class="hidden rounded-xl bg-slate-500 text-white text-sm font-bold px-4 py-2.5">
+            <button type="button" id="batal-aset" class="cursor-pointer hidden rounded-xl bg-slate-500 text-white text-sm font-bold px-4 py-2.5">
               Batal Edit
             </button>
           </div>
@@ -418,7 +418,6 @@
 
         <h3 id="subjudul-aset" class="text-base font-bold text-slate-800">Daftar Inventaris Aset Desa</h3>
 
-        <!-- Tabel Rekapitulasi per KIB (aktif saat filter = REKAP) -->
         <div id="wrap-rekap-aset" class="hidden overflow-x-auto rounded-xl border border-slate-200">
           <table class="w-full text-sm border-collapse bg-white">
             <thead class="bg-gradient-to-r from-sky-100 via-teal-50 to-indigo-100 text-slate-800">
@@ -439,7 +438,6 @@
           </table>
         </div>
 
-        <!-- Tabel Detail Inventaris -->
         <div id="wrap-detail-aset" class="overflow-x-auto rounded-xl border border-slate-200">
           <table class="w-full text-sm border-collapse bg-white">
             <thead class="bg-gradient-to-r from-sky-100 via-teal-50 to-indigo-100 text-slate-800">
@@ -470,7 +468,7 @@
 
     <!-- ==================== 4. TAB APBDES ==================== -->
     <section id="panel-apbdes" class="tab-panel hidden space-y-5">
-      <div class="no-print rounded-2xl bg-white/90 backdrop-blur border border-slate-200/80 p-6 shadow-lg">
+      <div id="card-form-apb" class="no-print rounded-2xl bg-white/90 backdrop-blur border border-slate-200/80 p-6 shadow-lg transition">
         <h2 id="judul-form-apb" class="text-lg font-bold bg-gradient-to-r from-teal-700 to-indigo-700 bg-clip-text text-transparent mb-4">
           Input Pos Anggaran APBDes (Murni &amp; Perubahan)
         </h2>
@@ -483,7 +481,7 @@
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-600 mb-1">Jenis Pos</label>
-              <select id="apb-pos" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+              <select id="apb-pos" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
                 <option value="Pendapatan">Pendapatan</option>
                 <option value="Belanja" selected>Belanja</option>
               </select>
@@ -525,10 +523,10 @@
             Perkiraan Anggaran Perubahan: <strong id="apb-preview" class="text-sky-800">Rp 0</strong>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button type="submit" class="rounded-xl bg-gradient-to-r from-teal-600 via-sky-600 to-indigo-600 text-white text-sm font-bold px-5 py-2.5 shadow">
+            <button type="submit" id="btn-submit-apb" class="cursor-pointer rounded-xl bg-gradient-to-r from-teal-600 via-sky-600 to-indigo-600 text-white text-sm font-bold px-5 py-2.5 shadow">
               Simpan Pos APBDes
             </button>
-            <button type="button" id="batal-apb" class="hidden rounded-xl bg-slate-500 text-white text-sm font-bold px-4 py-2.5">
+            <button type="button" id="batal-apb" class="cursor-pointer hidden rounded-xl bg-slate-500 text-white text-sm font-bold px-4 py-2.5">
               Batal Edit
             </button>
           </div>
@@ -536,7 +534,7 @@
       </div>
 
       <div class="print-card rounded-2xl bg-white/90 backdrop-blur border border-slate-200/80 p-6 shadow-lg space-y-4">
-        <div class="hidden print:block mb-3"><h2 class="text-lg font-bold text-slate-900">REKAPITULASI PENYUSUNAN APBDES</h2></div>
+        <div class="hidden print:block mb-3"><h2 id="judul-print-apb" class="text-lg font-bold text-slate-900">REKAPITULASI PENYUSUNAN APBDES</h2></div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="rounded-xl p-4 bg-gradient-to-br from-sky-50 to-indigo-50 border border-sky-200/70">
             <span class="text-xs font-bold text-sky-700">Pendapatan (Semula / Perubahan)</span>
@@ -560,9 +558,24 @@
               <option value="Pendapatan">Pendapatan</option>
               <option value="Belanja">Belanja</option>
             </select>
+            <select id="filter-apb-sumber" class="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white font-semibold">
+              <option value="">Semua Sumber Dana</option>
+              <option value="DD">DD (Dana Desa)</option>
+              <option value="ADD">ADD (Alokasi Dana Desa)</option>
+              <option value="PBH">PBH (Pajak &amp; Retribusi)</option>
+              <option value="PAD">PAD (Pendapatan Asli Desa)</option>
+              <option value="LAINNYA">Sumber Lainnya</option>
+            </select>
             <input type="text" id="cari-apb" placeholder="Cari kode / uraian / bidang / sumber..." class="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white" />
           </div>
           <div class="flex flex-wrap gap-2">
+            <label class="cursor-pointer rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white text-sm font-bold px-4 py-2 shadow hover:opacity-95 transition">
+              Upload Excel
+              <input type="file" id="upload-apb-excel" accept=".xlsx,.xls,.csv" class="hidden" />
+            </label>
+            <button type="button" onclick="window.__downloadTemplateApb()" class="cursor-pointer rounded-xl bg-white border border-slate-300 text-slate-700 text-sm font-bold px-3.5 py-2 shadow-sm hover:bg-slate-50 transition">
+              Template Excel
+            </button>
             <button type="button" onclick="window.__cetakKegiatan('apbdes')" class="cursor-pointer rounded-xl bg-gradient-to-r from-slate-700 to-slate-900 text-white text-sm font-bold px-4 py-2 shadow hover:opacity-95 transition">
               Print APBDes
             </button>
@@ -575,7 +588,26 @@
           </div>
         </div>
 
-        <div class="overflow-x-auto rounded-xl border border-slate-200">
+        <h3 id="subjudul-apb" class="text-base font-bold text-slate-800">Daftar Pos Anggaran APBDes</h3>
+
+        <div id="wrap-rekap-apb" class="hidden overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-sm border-collapse bg-white">
+            <thead class="bg-gradient-to-r from-sky-100 via-teal-50 to-indigo-100 text-slate-800">
+              <tr>
+                <th class="p-3 text-center border-b">No</th>
+                <th class="p-3 text-left border-b">Pos</th>
+                <th class="p-3 text-left border-b">Bidang</th>
+                <th class="p-3 text-center border-b">Jumlah Pos</th>
+                <th class="p-3 text-right border-b">Semula (Rp)</th>
+                <th class="p-3 text-right border-b">Perubahan (Rp)</th>
+                <th class="p-3 text-right border-b">Selisih (Rp)</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-rekap-apb" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+
+        <div id="wrap-detail-apb" class="overflow-x-auto rounded-xl border border-slate-200">
           <table class="w-full text-sm border-collapse bg-white">
             <thead class="bg-gradient-to-r from-sky-100 via-teal-50 to-indigo-100 text-slate-800">
               <tr>
@@ -672,6 +704,12 @@
 
     const rupiah = (angka) => "Rp " + Math.round(Number(angka) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
     const esc = (str) => String(str ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    const cleanNum = (val, fallback = 0) => {
+      if (typeof val === "number" && Number.isFinite(val)) return val;
+      const digits = String(val ?? "").replace(/[^\d.-]/g, "");
+      const parsed = Number(digits);
+      return Number.isFinite(parsed) && digits !== "" ? parsed : fallback;
+    };
 
     function showNotif(msg) {
       const box = document.getElementById("notif-box");
@@ -679,6 +717,18 @@
       box.classList.remove("hidden");
       clearTimeout(window._notifTimer);
       window._notifTimer = setTimeout(() => box.classList.add("hidden"), 4500);
+    }
+
+    function fokusKeForm(cardId, inputFocusId) {
+      const card = document.getElementById(cardId);
+      if (card) {
+        card.scrollIntoView({ behavior: "smooth", block: "start" });
+        card.classList.add("ring-2", "ring-amber-400");
+        setTimeout(() => card.classList.remove("ring-2", "ring-amber-400"), 1800);
+      }
+      if (inputFocusId) {
+        setTimeout(() => document.getElementById(inputFocusId)?.focus(), 250);
+      }
     }
 
     const tabBtns = document.querySelectorAll(".tab-btn");
@@ -713,14 +763,19 @@
         disposisi: document.getElementById("surat-disposisi").value.trim(),
         file_nama: document.getElementById("surat-file").value.trim()
       };
-      if (editId) {
-        await updateDoc(doc(db, "agenda_surat", editId), payload);
-        showNotif("Agenda surat diperbarui di Firestore.");
-      } else {
-        await addDoc(collection(db, "agenda_surat"), { ...payload, created_at: serverTimestamp() });
-        showNotif("Agenda surat tersimpan ke Firestore.");
+      try {
+        if (editId) {
+          await updateDoc(doc(db, "agenda_surat", editId), payload);
+          showNotif("Agenda surat diperbarui di Firestore.");
+        } else {
+          await addDoc(collection(db, "agenda_surat"), { ...payload, created_at: serverTimestamp() });
+          showNotif("Agenda surat tersimpan ke Firestore.");
+        }
+        resetSuratForm();
+      } catch (err) {
+        console.error(err);
+        showNotif("Gagal menyimpan agenda surat.");
       }
-      resetSuratForm();
     });
 
     function resetSuratForm() {
@@ -728,6 +783,7 @@
       document.getElementById("surat-edit-id").value = "";
       document.getElementById("surat-tanggal").value = new Date().toISOString().slice(0, 10);
       document.getElementById("judul-form-surat").textContent = "Catat Surat Masuk / Keluar";
+      document.getElementById("btn-submit-surat").textContent = "Simpan Agenda Surat";
       batalSurat.classList.add("hidden");
     }
     batalSurat.addEventListener("click", resetSuratForm);
@@ -759,8 +815,8 @@
           <td class="p-3">${esc(d.disposisi || "-")}</td>
           <td class="p-3">${esc(d.file_nama || "-")}</td>
           <td class="no-print p-3 whitespace-nowrap space-x-1">
-            <button type="button" onclick="editSurat('${d.id}')" class="px-2.5 py-1 rounded-md text-xs font-bold text-white bg-gradient-to-r from-teal-600 to-sky-600">Edit</button>
-            <button type="button" onclick="hapusDoc('agenda_surat','${d.id}','Agenda surat dihapus.')" class="px-2.5 py-1 rounded-md text-xs font-bold text-white bg-gradient-to-r from-rose-600 to-red-600">Hapus</button>
+            <button type="button" onclick="window.editSurat('${esc(d.id)}')" class="cursor-pointer px-2.5 py-1 rounded-md text-xs font-bold text-white bg-gradient-to-r from-teal-600 to-sky-600 hover:opacity-90">Edit</button>
+            <button type="button" onclick="window.hapusDoc('agenda_surat','${esc(d.id)}','Agenda surat dihapus.')" class="cursor-pointer px-2.5 py-1 rounded-md text-xs font-bold text-white bg-gradient-to-r from-rose-600 to-red-600 hover:opacity-90">Hapus</button>
           </td>
         </tr>
       `).join("");
@@ -768,7 +824,7 @@
 
     window.editSurat = (id) => {
       const d = suratData.find((x) => x.id === id);
-      if (!d) return;
+      if (!d) return showNotif("Data surat tidak ditemukan.");
       document.getElementById("surat-edit-id").value = d.id;
       document.getElementById("surat-tanggal").value = d.tanggal || "";
       document.getElementById("surat-nomor").value = d.nomor_surat || "";
@@ -778,7 +834,9 @@
       document.getElementById("surat-disposisi").value = d.disposisi || "";
       document.getElementById("surat-file").value = d.file_nama || "";
       document.getElementById("judul-form-surat").textContent = "Edit Agenda Surat";
+      document.getElementById("btn-submit-surat").textContent = "Update Agenda Surat";
       batalSurat.classList.remove("hidden");
+      fokusKeForm("card-form-surat", "surat-nomor");
     };
 
     document.getElementById("filter-surat-jenis").addEventListener("change", renderSurat);
@@ -811,20 +869,26 @@
         total_biaya: Math.round(vol * harga),
         status: document.getElementById("rkp-status").value
       };
-      if (editId) {
-        await updateDoc(doc(db, "rkpdes_kegiatan", editId), payload);
-        showNotif("Kegiatan RKPDes diperbarui di Firestore.");
-      } else {
-        await addDoc(collection(db, "rkpdes_kegiatan"), { ...payload, created_at: serverTimestamp() });
-        showNotif("Kegiatan RKPDes tersimpan ke Firestore.");
+      try {
+        if (editId) {
+          await updateDoc(doc(db, "rkpdes_kegiatan", editId), payload);
+          showNotif("Kegiatan RKPDes diperbarui di Firestore.");
+        } else {
+          await addDoc(collection(db, "rkpdes_kegiatan"), { ...payload, created_at: serverTimestamp() });
+          showNotif("Kegiatan RKPDes tersimpan ke Firestore.");
+        }
+        resetRkpForm();
+      } catch (err) {
+        console.error(err);
+        showNotif("Gagal menyimpan kegiatan RKPDes.");
       }
-      resetRkpForm();
     });
 
     function resetRkpForm() {
       formRkp.reset();
       document.getElementById("rkp-edit-id").value = "";
       document.getElementById("judul-form-rkp").textContent = "Input Rencana Kegiatan RKPDes";
+      document.getElementById("btn-submit-rkp").textContent = "Simpan Kegiatan RKPDes";
       batalRkp.classList.add("hidden");
       updateRkpPreview();
     }
@@ -852,8 +916,8 @@
           <td class="p-3 text-right font-bold">${rupiah(d.total_biaya)}</td>
           <td class="p-3"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800">${esc(d.status)}</span></td>
           <td class="no-print p-3 whitespace-nowrap space-x-1">
-            <button type="button" onclick="editRkp('${d.id}')" class="px-2.5 py-1 rounded-md text-xs font-bold text-white bg-gradient-to-r from-teal-600 to-sky-600">Edit</button>
-            <button type="button" onclick="hapusDoc('rkpdes_kegiatan','${d.id}','Kegiatan RKPDes dihapus.')" class="px-2.5 py-1 rounded-md text-xs font-bold text-white bg-gradient-to-r from-rose-600 to-red-600">Hapus</button>
+            <button type="button" onclick="window.editRkp('${esc(d.id)}')" class="cursor-pointer px-2.5 py-1 rounded-md text-xs font-bold text-white bg-gradient-to-r from-teal-600 to-sky-600 hover:opacity-90">Edit</button>
+            <button type="button" onclick="window.hapusDoc('rkpdes_kegiatan','${esc(d.id)}','Kegiatan RKPDes dihapus.')" class="cursor-pointer px-2.5 py-1 rounded-md text-xs font-bold text-white bg-gradient-to-r from-rose-600 to-red-600 hover:opacity-90">Hapus</button>
           </td>
         </tr>
       `).join("");
@@ -861,19 +925,21 @@
 
     window.editRkp = (id) => {
       const d = rkpData.find((x) => x.id === id);
-      if (!d) return;
+      if (!d) return showNotif("Data RKPDes tidak ditemukan.");
       document.getElementById("rkp-edit-id").value = d.id;
-      document.getElementById("rkp-tahun").value = d.tahun ?? 2026;
+      document.getElementById("rkp-tahun").value = cleanNum(d.tahun, 2026);
       document.getElementById("rkp-bidang").value = d.bidang || "Pembangunan";
       document.getElementById("rkp-nama").value = d.nama_kegiatan || "";
       document.getElementById("rkp-sumber").value = d.sumber_usulan || "";
-      document.getElementById("rkp-vol").value = d.volume ?? 1;
+      document.getElementById("rkp-vol").value = cleanNum(d.volume, 1);
       document.getElementById("rkp-satuan").value = d.satuan || "paket";
-      document.getElementById("rkp-harga").value = d.harga_satuan ?? 0;
+      document.getElementById("rkp-harga").value = cleanNum(d.harga_satuan, 0);
       document.getElementById("rkp-status").value = d.status || "Draft";
       document.getElementById("judul-form-rkp").textContent = "Edit Kegiatan RKPDes";
+      document.getElementById("btn-submit-rkp").textContent = "Update Kegiatan RKPDes";
       batalRkp.classList.remove("hidden");
       updateRkpPreview();
+      fokusKeForm("card-form-rkp", "rkp-nama");
     };
 
     // ==================== 3. INVENTARIS ASET (REKAP & KIB A - KIB F) ====================
@@ -956,14 +1022,19 @@
         kondisi: rb > 0 && b === 0 && rr === 0 ? "Rusak Berat" : (rr > 0 && b === 0 ? "Rusak Ringan" : "Baik"),
         keterangan: document.getElementById("aset-ket").value.trim()
       };
-      if (editId) {
-        await updateDoc(doc(db, "inventaris_aset", editId), payload);
-        showNotif("Inventaris aset diperbarui di Firestore.");
-      } else {
-        await addDoc(collection(db, "inventaris_aset"), { ...payload, created_at: serverTimestamp() });
-        showNotif("Inventaris aset tersimpan ke Firestore.");
+      try {
+        if (editId) {
+          await updateDoc(doc(db, "inventaris_aset", editId), payload);
+          showNotif("Inventaris aset diperbarui di Firestore.");
+        } else {
+          await addDoc(collection(db, "inventaris_aset"), { ...payload, created_at: serverTimestamp() });
+          showNotif("Inventaris aset tersimpan ke Firestore.");
+        }
+        resetAsetForm();
+      } catch (err) {
+        console.error(err);
+        showNotif("Gagal menyimpan data inventaris aset.");
       }
-      resetAsetForm();
     });
 
     function resetAsetForm() {
@@ -975,6 +1046,7 @@
       document.getElementById("aset-rr").value = 0;
       document.getElementById("aset-rb").value = 0;
       document.getElementById("judul-form-aset").textContent = "Input Inventaris Aset Desa";
+      document.getElementById("btn-submit-aset").textContent = "Simpan Inventaris Aset";
       batalAset.classList.add("hidden");
     }
     batalAset.addEventListener("click", resetAsetForm);
@@ -999,7 +1071,6 @@
       if (typeof val === "number" && Number.isFinite(val)) return Math.max(0, Math.round(val));
       const str = String(val ?? "").trim();
       if (!str || str === "-") return 0;
-      // Tangani format seperti "128.000/m" atau "18.500.000,-"
       const mainPart = str.split("/")[0].replace(/,-$/, "").trim();
       const digits = mainPart.replace(/[^\d]/g, "");
       return digits ? Math.max(0, parseInt(digits, 10) || 0) : 0;
@@ -1009,7 +1080,6 @@
       const grid = window.XLSX.utils.sheet_to_json(sheet, { header: 1, defval: "" });
       if (!Array.isArray(grid) || !grid.length) return [];
 
-      // Cari baris header utama yang memuat "No" dan kolom nama/jenis barang
       let headerIdx = -1;
       let subHeaderIdx = -1;
       let colMap = {};
@@ -1049,7 +1119,6 @@
             else if (cellText.includes("nomor identitas")) colMap.identitas = cIdx;
           });
 
-          // Cek baris sub-header di bawahnya (misalnya B / RR / RB)
           for (let sr = r + 1; sr <= Math.min(r + 3, grid.length - 1); sr++) {
             const subRow = grid[sr].map((c) => String(c ?? "").toLowerCase().trim());
             if (subRow.includes("b") || subRow.includes("rr") || subRow.includes("rb")) {
@@ -1117,7 +1186,6 @@
         const rawNo = colMap.no !== undefined ? String(row[colMap.no] ?? "").trim() : "";
         const rawNama = colMap.nama !== undefined ? String(row[colMap.nama] ?? "").trim() : "";
 
-        // Lewati baris placeholder ...(3)…
         if (rawNo.includes("...") || rawNama.includes("...")) continue;
 
         const isNumberedRow = /^\d+$/.test(rawNo);
@@ -1158,7 +1226,6 @@
             _identitasList: []
           };
         } else if (currentItem) {
-          // Baris lanjutan kendaraan (No. Polisi, No. Mesin, No. Rangka, No. BPKB) atau lanjutan merk/type
           const extraMerk = colMap.merk !== undefined ? String(row[colMap.merk] ?? "").trim() : "";
           if (extraMerk && !currentItem.merk_type.toLowerCase().includes(extraMerk.toLowerCase())) {
             currentItem.merk_type = currentItem.merk_type ? `${currentItem.merk_type} (${extraMerk})` : extraMerk;
@@ -1236,7 +1303,6 @@
 
         let validItems = [];
 
-        // Coba baca semua sheet dengan parser blanko LHI (multi-sheet & header di baris tengah)
         for (const sName of wb.SheetNames) {
           const lowerSheet = sName.toLowerCase().trim();
           if (lowerSheet.startsWith("sheet") || lowerSheet.includes("tdk ditemukan")) continue;
@@ -1246,7 +1312,6 @@
           }
         }
 
-        // Fallback jika file Excel berupa tabel datar standar di sheet pertama
         if (!validItems.length && wb.SheetNames.length) {
           const firstSheet = wb.SheetNames[0];
           const rows = window.XLSX.utils.sheet_to_json(wb.Sheets[firstSheet], { defval: "" });
@@ -1446,8 +1511,8 @@
             <td class="p-2.5 text-center border-r border-slate-200 font-semibold text-rose-700">${c.rb}</td>
             <td class="p-2.5 border-r border-slate-200">${esc(d.keterangan || "-")}</td>
             <td class="no-print p-2.5 whitespace-nowrap space-x-1">
-              <button type="button" onclick="editAset('${d.id}')" class="px-2.5 py-1 rounded-md text-xs font-bold text-white bg-gradient-to-r from-teal-600 to-sky-600">Edit</button>
-              <button type="button" onclick="hapusDoc('inventaris_aset','${d.id}','Data aset dihapus.')" class="px-2.5 py-1 rounded-md text-xs font-bold text-white bg-gradient-to-r from-rose-600 to-red-600">Hapus</button>
+              <button type="button" onclick="window.editAset('${esc(d.id)}')" class="cursor-pointer px-2.5 py-1 rounded-md text-xs font-bold text-white bg-gradient-to-r from-teal-600 to-sky-600 hover:opacity-90">Edit</button>
+              <button type="button" onclick="window.hapusDoc('inventaris_aset','${esc(d.id)}','Data aset dihapus.')" class="cursor-pointer px-2.5 py-1 rounded-md text-xs font-bold text-white bg-gradient-to-r from-rose-600 to-red-600 hover:opacity-90">Hapus</button>
             </td>
           </tr>
         `;
@@ -1456,7 +1521,7 @@
 
     window.editAset = (id) => {
       const d = asetData.find((x) => x.id === id);
-      if (!d) return;
+      if (!d) return showNotif("Data aset tidak ditemukan.");
       const c = normalizeKondisiCounts(d);
       document.getElementById("aset-edit-id").value = d.id;
       document.getElementById("aset-kib").value = normalizeKibCode(d.kib);
@@ -1464,21 +1529,23 @@
       document.getElementById("aset-kode").value = d.kode_barang || "";
       document.getElementById("aset-nup").value = d.nup || "";
       document.getElementById("aset-merk").value = d.merk_type || "";
-      document.getElementById("aset-tahun").value = d.tahun_perolehan ?? 2026;
-      document.getElementById("aset-nilai").value = d.nilai_perolehan ?? 0;
+      document.getElementById("aset-tahun").value = cleanNum(d.tahun_perolehan, 2026);
+      document.getElementById("aset-nilai").value = cleanNum(d.nilai_perolehan, 0);
       document.getElementById("aset-b").value = c.b;
       document.getElementById("aset-rr").value = c.rr;
       document.getElementById("aset-rb").value = c.rb;
       document.getElementById("aset-ket").value = d.keterangan || "";
-      document.getElementById("judul-form-aset").textContent = "Edit Inventaris Aset";
+      document.getElementById("judul-form-aset").textContent = `Edit Inventaris Aset: ${d.nama_barang || ""}`;
+      document.getElementById("btn-submit-aset").textContent = "Update Inventaris Aset";
       batalAset.classList.remove("hidden");
+      fokusKeForm("card-form-aset", "aset-nama");
     };
 
     document.getElementById("filter-aset-kib").addEventListener("change", renderAset);
     document.getElementById("filter-aset-kondisi").addEventListener("change", renderAset);
     document.getElementById("cari-aset").addEventListener("input", renderAset);
 
-    // ==================== 4. APBDES ====================
+    // ==================== 4. APBDES (UPLOAD EXCEL, TEMPLATE, REKAP & DETAIL) ====================
     const formApb = document.getElementById("form-apb");
     const batalApb = document.getElementById("batal-apb");
     const updateApbPreview = () => {
@@ -1489,14 +1556,255 @@
     document.getElementById("apb-vol").addEventListener("input", updateApbPreview);
     document.getElementById("apb-harga").addEventListener("input", updateApbPreview);
 
+    const normalizeApbPos = (val) => {
+      const raw = String(val || "").toLowerCase().trim();
+      if (raw.includes("pendapatan")) return "Pendapatan";
+      return "Belanja";
+    };
+
+    function parseSheetApbDes(sheet, fallbackTahun, defaultPos) {
+      const grid = window.XLSX.utils.sheet_to_json(sheet, { header: 1, defval: "" });
+      if (!Array.isArray(grid) || !grid.length) return [];
+
+      let headerRowIdx = -1;
+      const colMap = {};
+
+      for (let r = 0; r < grid.length; r++) {
+        const cells = grid[r].map((c) => String(c ?? "").toLowerCase().trim());
+        const hasKet = cells.some((c) => c.includes("keterangan") || c.includes("uraian") || c.includes("kegiatan"));
+        const hasPen = cells.some((c) => c.includes("penetapan") || c.includes("semula") || c.includes("murni"));
+        if (hasKet && hasPen) {
+          headerRowIdx = r;
+          cells.forEach((txt, idx) => {
+            if (!txt) return;
+            if (txt === "no" || txt === "nomor") colMap.no = idx;
+            else if ((txt.includes("keterangan") || txt.includes("uraian") || txt.includes("kegiatan")) && colMap.uraian === undefined) {
+              colMap.uraian = idx;
+            } else if (txt.includes("penetapan") || txt.includes("semula") || txt.includes("murni")) {
+              colMap.semula = idx;
+            } else if (txt.includes("perubahan")) {
+              colMap.perubahan = idx;
+            } else if (txt.includes("bertambah") || txt.includes("berkurang") || txt.includes("selisih")) {
+              colMap.selisih = idx;
+            } else if (txt.includes("sumber")) {
+              colMap.sumber = idx;
+            } else if (txt.includes("kode")) {
+              colMap.kode = idx;
+            } else if (txt.includes("bidang")) {
+              colMap.bidang = idx;
+            } else if (txt.includes("pos") || txt.includes("jenis")) {
+              colMap.pos = idx;
+            } else if (txt.includes("tahun")) {
+              colMap.tahun = idx;
+            }
+          });
+          break;
+        }
+      }
+
+      if (headerRowIdx === -1) return [];
+
+      const items = [];
+      for (let r = headerRowIdx + 1; r < grid.length; r++) {
+        const row = grid[r];
+        const uraian = colMap.uraian !== undefined ? String(row[colMap.uraian] ?? "").trim() : "";
+        if (!uraian) continue;
+
+        const lowerUraian = uraian.toLowerCase();
+        if (lowerUraian.startsWith("jumlah") || lowerUraian.startsWith("total")) continue;
+
+        const semula = colMap.semula !== undefined ? parseNilaiRupiah(row[colMap.semula]) : 0;
+        const rawUbahCell = colMap.perubahan !== undefined ? String(row[colMap.perubahan] ?? "").trim() : "";
+        const selisihCell = colMap.selisih !== undefined ? cleanNum(row[colMap.selisih], 0) : 0;
+
+        let perubahan = 0;
+        if (rawUbahCell !== "") {
+          perubahan = parseNilaiRupiah(row[colMap.perubahan]);
+        } else if (selisihCell !== 0) {
+          perubahan = Math.max(0, semula + selisihCell);
+        } else {
+          perubahan = semula;
+        }
+
+        const sumber = colMap.sumber !== undefined ? (String(row[colMap.sumber] ?? "").trim() || "Tanpa Sumber") : "ADD";
+        const kode = colMap.kode !== undefined ? (String(row[colMap.kode] ?? "").trim() || "0.0.00.00") : "0.0.00.00";
+        const bidang = colMap.bidang !== undefined ? (String(row[colMap.bidang] ?? "").trim() || "Umum") : "Umum";
+        const jenisPos = colMap.pos !== undefined && String(row[colMap.pos] ?? "").trim()
+          ? normalizeApbPos(row[colMap.pos])
+          : defaultPos;
+        const thnRaw = colMap.tahun !== undefined ? parseInt(String(row[colMap.tahun] ?? "").replace(/[^\d]/g, ""), 10) : NaN;
+        const tahun = Number.isFinite(thnRaw) && thnRaw >= 1900 && thnRaw <= 2100 ? thnRaw : fallbackTahun;
+
+        items.push({
+          tahun,
+          jenis_pos: jenisPos,
+          kode_rekening: kode,
+          bidang,
+          uraian,
+          sumber_dana: sumber,
+          volume: 1,
+          satuan: "paket",
+          harga_satuan: perubahan,
+          jumlah_anggaran: perubahan,
+          anggaran_semula: semula,
+          anggaran_perubahan: perubahan
+        });
+      }
+
+      return items;
+    }
+
+    window.__downloadTemplateApb = () => {
+      if (!window.XLSX) return showNotif("Library Excel belum siap.");
+      const templateRows = [
+        {
+          "Tahun": 2026,
+          "Pos": "Pendapatan",
+          "Kode Rekening": "4.1.01.01",
+          "Bidang": "Pendapatan Asli Desa",
+          "Uraian": "Hasil Usaha Desa / Tanah Kas Desa",
+          "Sumber Dana": "PAD",
+          "Anggaran Semula (Rp)": 50000000,
+          "Volume": 1,
+          "Satuan": "tahun",
+          "Harga Satuan": 55000000
+        },
+        {
+          "Tahun": 2026,
+          "Pos": "Belanja",
+          "Kode Rekening": "2.1.01.01",
+          "Bidang": "Pembangunan Desa",
+          "Uraian": "Pembangunan Rabat Beton Jalan Lingkungan",
+          "Sumber Dana": "DD",
+          "Anggaran Semula (Rp)": 100000000,
+          "Volume": 1,
+          "Satuan": "paket",
+          "Harga Satuan": 120000000
+        }
+      ];
+      const ws = window.XLSX.utils.json_to_sheet(templateRows);
+      const wb = window.XLSX.utils.book_new();
+      window.XLSX.utils.book_append_sheet(wb, ws, "TemplateAPBDes");
+      window.XLSX.writeFile(wb, "Template_APBDes.xlsx");
+    };
+
+    const inputUploadApb = document.getElementById("upload-apb-excel");
+    inputUploadApb?.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (!window.XLSX) {
+        showNotif("Library SheetJS (XLSX) belum termuat.");
+        e.target.value = "";
+        return;
+      }
+
+      try {
+        const buffer = await file.arrayBuffer();
+        const wb = window.XLSX.read(buffer, { type: "array" });
+        const filterTahunVal = parseInt(document.getElementById("filter-apb-tahun")?.value, 10) || 2026;
+        const filterPosVal = document.getElementById("filter-apb-pos")?.value;
+        const defaultPos = (filterPosVal === "Pendapatan" || filterPosVal === "Belanja") ? filterPosVal : "Belanja";
+
+        let validItems = [];
+        for (const sName of wb.SheetNames) {
+          const parsedBlanko = parseSheetApbDes(wb.Sheets[sName], filterTahunVal, defaultPos);
+          if (parsedBlanko.length) {
+            validItems = validItems.concat(parsedBlanko);
+            continue;
+          }
+
+          const rows = window.XLSX.utils.sheet_to_json(wb.Sheets[sName], { defval: "" });
+          const sheetParsed = rows
+            .map((r) => {
+              const kode = String(pickCol(r, ["Kode Rekening", "Kode Rek", "Kode", "Rekening"])).trim();
+              const uraian = String(pickCol(r, ["Uraian", "Keterangan", "Nama Kegiatan", "Kegiatan", "Nama Pos"])).trim();
+              if (!kode && !uraian) return null;
+
+              const rawPos = pickCol(r, ["Pos", "Jenis Pos", "Kelompok"]);
+              const jenisPos = rawPos ? normalizeApbPos(rawPos) : defaultPos;
+
+              const semula = parseNilaiRupiah(pickCol(r, ["Anggaran Semula (Rp)", "Penetapan", "Semula (Rp)", "Semula", "Murni", "Anggaran Semula"]));
+              const volRaw = parseFloat(String(pickCol(r, ["Volume", "Vol"]) || "1").replace(",", "."));
+              const vol = Number.isFinite(volRaw) && volRaw >= 0 ? volRaw : 1;
+              const satuan = String(pickCol(r, ["Satuan"]) || "paket").trim() || "paket";
+
+              let harga = parseNilaiRupiah(pickCol(r, ["Harga Satuan Perubahan (Rp)", "Harga Satuan", "Harga"]));
+              const rawUbah = String(pickCol(r, ["Anggaran Perubahan (Rp)", "Perubahan (Rp)", "Perubahan", "Jumlah Anggaran", "Jumlah"])).trim();
+              let ubah = rawUbah !== "" ? parseNilaiRupiah(rawUbah) : semula;
+
+              if (!ubah && (vol > 0 || harga > 0)) {
+                ubah = Math.round(vol * harga);
+              } else if (ubah && !harga && vol > 0) {
+                harga = Math.round(ubah / vol);
+              }
+
+              const tahunRaw = parseInt(String(pickCol(r, ["Tahun Anggaran", "Tahun"]) || "").replace(/[^\d]/g, ""), 10);
+              const tahun = Number.isFinite(tahunRaw) && tahunRaw >= 1900 && tahunRaw <= 2100 ? tahunRaw : filterTahunVal;
+
+              return {
+                tahun,
+                jenis_pos: jenisPos,
+                kode_rekening: kode || "0.0.00.00",
+                bidang: String(pickCol(r, ["Bidang"]) || "Umum").trim() || "Umum",
+                uraian: uraian || "Pos Anggaran APBDes",
+                sumber_dana: String(pickCol(r, ["Sumber Dana", "Sumber"]) || "ADD").trim() || "ADD",
+                volume: vol,
+                satuan,
+                harga_satuan: harga,
+                jumlah_anggaran: ubah,
+                anggaran_semula: semula,
+                anggaran_perubahan: ubah
+              };
+            })
+            .filter(Boolean);
+          validItems = validItems.concat(sheetParsed);
+        }
+
+        if (!validItems.length) {
+          showNotif("Tidak ada baris data APBDes yang valid ditemukan di file Excel.");
+          e.target.value = "";
+          return;
+        }
+
+        for (const item of validItems) {
+          await addDoc(collection(db, "apbdes_anggaran"), { ...item, created_at: serverTimestamp() });
+        }
+        showNotif(`${validItems.length} data pos APBDes berhasil diupload ke Firestore.`);
+      } catch (err) {
+        console.error(err);
+        showNotif("Gagal membaca file Excel APBDes. Pastikan format sesuai.");
+      } finally {
+        e.target.value = "";
+      }
+    });
+
+    const normalizeSumberDana = (val) => {
+      const raw = String(val || "").toUpperCase().replace(/[^A-Z0-9]/g, "").trim();
+      if (!raw || raw === "TANPASUMBER") return "LAINNYA";
+      if (raw === "DD" || raw === "DDS" || raw === "DANADESA") return "DD";
+      if (raw === "ADD" || raw === "ALOKASIDANADESA") return "ADD";
+      if (raw === "PBH" || raw.includes("PAJAK") || raw.includes("RETRIBUSI") || raw.includes("BAGIHASIL")) return "PBH";
+      if (raw === "PAD" || raw.includes("PENDAPATANASLIDESA")) return "PAD";
+      return raw;
+    };
+
     function getFilteredApbRows() {
       const fTahun = parseInt(document.getElementById("filter-apb-tahun").value, 10) || 0;
       const fPos = document.getElementById("filter-apb-pos").value;
+      const fSumber = document.getElementById("filter-apb-sumber")?.value || "";
       const fCari = document.getElementById("cari-apb").value.toLowerCase().trim();
 
       return apbData.filter((d) => {
         if (fTahun > 0 && Number(d.tahun) !== fTahun) return false;
         if (fPos && d.jenis_pos !== fPos) return false;
+        if (fSumber) {
+          const norm = normalizeSumberDana(d.sumber_dana);
+          if (fSumber === "LAINNYA") {
+            if (["DD", "ADD", "PBH", "PAD"].includes(norm)) return false;
+          } else if (norm !== fSumber) {
+            return false;
+          }
+        }
         if (fCari && !`${d.kode_rekening} ${d.uraian} ${d.bidang} ${d.sumber_dana}`.toLowerCase().includes(fCari)) return false;
         return true;
       });
@@ -1663,7 +1971,8 @@
         "Selisih (Rp)": totSelisih
       });
       const thFilter = document.getElementById("filter-apb-tahun").value.trim() || "Semua";
-      return { rows, baseName: `APBDes_${thFilter}`, sheetName: "APBDes", label: "Penyusunan APBDes" };
+      const sbFilter = document.getElementById("filter-apb-sumber")?.value ? `_${document.getElementById("filter-apb-sumber").value}` : "";
+      return { rows, baseName: `APBDes_${thFilter}${sbFilter}`, sheetName: "APBDes", label: "Penyusunan APBDes" };
     }
 
     window.__cetakKegiatan = (kegiatan) => {
@@ -1765,20 +2074,26 @@
         anggaran_semula: Math.max(0, parseInt(document.getElementById("apb-semula").value, 10) || 0),
         anggaran_perubahan: ubah
       };
-      if (editId) {
-        await updateDoc(doc(db, "apbdes_anggaran", editId), payload);
-        showNotif("Pos APBDes diperbarui di Firestore.");
-      } else {
-        await addDoc(collection(db, "apbdes_anggaran"), { ...payload, created_at: serverTimestamp() });
-        showNotif("Pos APBDes tersimpan ke Firestore.");
+      try {
+        if (editId) {
+          await updateDoc(doc(db, "apbdes_anggaran", editId), payload);
+          showNotif("Pos APBDes diperbarui di Firestore.");
+        } else {
+          await addDoc(collection(db, "apbdes_anggaran"), { ...payload, created_at: serverTimestamp() });
+          showNotif("Pos APBDes tersimpan ke Firestore.");
+        }
+        resetApbForm();
+      } catch (err) {
+        console.error(err);
+        showNotif("Gagal menyimpan pos APBDes.");
       }
-      resetApbForm();
     });
 
     function resetApbForm() {
       formApb.reset();
       document.getElementById("apb-edit-id").value = "";
       document.getElementById("judul-form-apb").textContent = "Input Pos Anggaran APBDes (Murni & Perubahan)";
+      document.getElementById("btn-submit-apb").textContent = "Simpan Pos APBDes";
       batalApb.classList.add("hidden");
       updateApbPreview();
     }
@@ -1829,8 +2144,8 @@
             <td class="p-3 text-right font-bold">${rupiah(u)}</td>
             <td class="p-3 text-right">${sel < 0 ? `(${rupiah(Math.abs(sel))})` : rupiah(sel)}</td>
             <td class="no-print p-3 whitespace-nowrap space-x-1">
-              <button type="button" onclick="editApb('${d.id}')" class="px-2.5 py-1 rounded-md text-xs font-bold text-white bg-gradient-to-r from-teal-600 to-sky-600">Edit</button>
-              <button type="button" onclick="hapusDoc('apbdes_anggaran','${d.id}','Pos APBDes dihapus.')" class="px-2.5 py-1 rounded-md text-xs font-bold text-white bg-gradient-to-r from-rose-600 to-red-600">Hapus</button>
+              <button type="button" onclick="window.editApb('${esc(d.id)}')" class="cursor-pointer px-2.5 py-1 rounded-md text-xs font-bold text-white bg-gradient-to-r from-teal-600 to-sky-600 hover:opacity-90">Edit</button>
+              <button type="button" onclick="window.hapusDoc('apbdes_anggaran','${esc(d.id)}','Pos APBDes dihapus.')" class="cursor-pointer px-2.5 py-1 rounded-md text-xs font-bold text-white bg-gradient-to-r from-rose-600 to-red-600 hover:opacity-90">Hapus</button>
             </td>
           </tr>
         `;
@@ -1839,31 +2154,39 @@
 
     window.editApb = (id) => {
       const d = apbData.find((x) => x.id === id);
-      if (!d) return;
+      if (!d) return showNotif("Data pos APBDes tidak ditemukan.");
       document.getElementById("apb-edit-id").value = d.id;
-      document.getElementById("apb-tahun").value = d.tahun ?? 2026;
+      document.getElementById("apb-tahun").value = cleanNum(d.tahun, 2026);
       document.getElementById("apb-pos").value = d.jenis_pos || "Belanja";
       document.getElementById("apb-kode").value = d.kode_rekening || "";
       document.getElementById("apb-bidang").value = d.bidang || "";
       document.getElementById("apb-uraian").value = d.uraian || "";
       document.getElementById("apb-sumber").value = d.sumber_dana || "DDS";
-      document.getElementById("apb-semula").value = d.anggaran_semula ?? 0;
-      document.getElementById("apb-vol").value = d.volume ?? 1;
+      document.getElementById("apb-semula").value = cleanNum(d.anggaran_semula, 0);
+      document.getElementById("apb-vol").value = cleanNum(d.volume, 1);
       document.getElementById("apb-satuan").value = d.satuan || "paket";
-      document.getElementById("apb-harga").value = d.harga_satuan ?? 0;
+      document.getElementById("apb-harga").value = cleanNum(d.harga_satuan, 0);
       document.getElementById("judul-form-apb").textContent = "Edit Pos Anggaran APBDes";
+      document.getElementById("btn-submit-apb").textContent = "Update Pos APBDes";
       batalApb.classList.remove("hidden");
       updateApbPreview();
+      fokusKeForm("card-form-apb", "apb-kode");
     };
 
     document.getElementById("filter-apb-tahun").addEventListener("input", renderApb);
     document.getElementById("filter-apb-pos").addEventListener("change", renderApb);
     document.getElementById("cari-apb").addEventListener("input", renderApb);
+    document.getElementById("filter-apb-sumber")?.addEventListener("change", renderApb);
 
     window.hapusDoc = async (colName, id, msg) => {
       if (!confirm("Yakin ingin menghapus data ini dari Firestore?")) return;
-      await deleteDoc(doc(db, colName, id));
-      showNotif(msg);
+      try {
+        await deleteDoc(doc(db, colName, id));
+        showNotif(msg);
+      } catch (err) {
+        console.error(err);
+        showNotif("Gagal menghapus data dari Firestore.");
+      }
     };
 
     onSnapshot(query(collection(db, "agenda_surat"), orderBy("tanggal", "desc")), (snap) => {
