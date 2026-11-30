@@ -134,7 +134,7 @@
               <input type="text" id="surat-disposisi" placeholder="Diteruskan ke Sekdes" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">Nama File Arsip PDF (Catatan)</label>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Penerima</label>
               <input type="text" id="surat-file" placeholder="contoh: 141-045-ds-2026.pdf" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none" />
             </div>
           </div>
@@ -187,7 +187,7 @@
                 <th class="p-3 text-left border-b">Asal / Tujuan</th>
                 <th class="p-3 text-left border-b">Perihal</th>
                 <th class="p-3 text-left border-b">Disposisi</th>
-                <th class="p-3 text-left border-b">Arsip</th>
+                <th class="p-3 text-left border-b">Catatan</th>
                 <th class="no-print p-3 text-left border-b">Aksi</th>
               </tr>
             </thead>
@@ -657,7 +657,7 @@
         asal_tujuan: document.getElementById("surat-asal").value.trim(),
         perihal: document.getElementById("surat-perihal").value.trim(),
         disposisi: document.getElementById("surat-disposisi").value.trim(),
-        file_nama: document.getElementById("surat-file").value.trim()
+        file_nama: document.getElementById("surat-Catatan").value.trim()
       };
       if (editId) {
         await updateDoc(doc(db, "agenda_surat", editId), payload);
@@ -703,7 +703,7 @@
           <td class="p-3">${esc(d.asal_tujuan)}</td>
           <td class="p-3">${esc(d.perihal)}</td>
           <td class="p-3">${esc(d.disposisi || "-")}</td>
-          <td class="p-3">${esc(d.file_nama || "-")}</td>
+          <td class="p-3">${esc(d.Catata || "-")}</td>
           <td class="no-print p-3 whitespace-nowrap space-x-1">
             <button type="button" onclick="editSurat('${d.id}')" class="px-2.5 py-1 rounded-md text-xs font-bold text-white bg-gradient-to-r from-teal-600 to-sky-600">Edit</button>
             <button type="button" onclick="hapusDoc('agenda_surat','${d.id}','Agenda surat dihapus.')" class="px-2.5 py-1 rounded-md text-xs font-bold text-white bg-gradient-to-r from-rose-600 to-red-600">Hapus</button>
@@ -722,7 +722,7 @@
       document.getElementById("surat-asal").value = d.asal_tujuan || "";
       document.getElementById("surat-perihal").value = d.perihal || "";
       document.getElementById("surat-disposisi").value = d.disposisi || "";
-      document.getElementById("surat-file").value = d.file_nama || "";
+      document.getElementById("surat-catatan").value = d.file_nama || "";
       document.getElementById("judul-form-surat").textContent = "Edit Agenda Surat";
       batalSurat.classList.remove("hidden");
     };
