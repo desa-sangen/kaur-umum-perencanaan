@@ -24,10 +24,38 @@
       body[data-print-tab="apbdes"] .tab-panel:not(#panel-apbdes) { display: none !important; }
       body[data-print-tab="apbdes"] #panel-apbdes { display: block !important; }
     }
+    #sandi-gate {
+      backdrop-filter: blur(8px);
+    }
+    @media print {
+      #sandi-gate { display: none !important; }
+    }
   </style>
 </head>
 <body data-active-tab="surat" class="min-h-screen bg-gradient-to-br from-emerald-50 via-sky-50 to-indigo-100 text-slate-800 antialiased">
-  <div class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+  <!-- Modal Sandi Masuk -->
+  <div id="sandi-gate" class="no-print fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 px-4">
+    <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="space-y-1">
+        <span class="inline-block rounded-full bg-sky-100 text-sky-800 text-xs font-bold px-3 py-1">Akses Terbatas</span>
+        <h2 class="text-xl font-bold text-slate-800">Masukkan Sandi Masuk</h2>
+        <p class="text-xs text-slate-500">SIM Kaur Umum &amp; Perencanaan Desa</p>
+      </div>
+      <form id="form-sandi" class="space-y-3">
+        <div>
+          <label for="input-sandi" class="block text-xs font-bold text-slate-600 mb-1">Sandi / PIN</label>
+          <input type="password" id="input-sandi" autocomplete="current-password" placeholder="Masukkan sandi..." required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-sky-500 focus:outline-none" />
+        </div>
+        <p id="sandi-error" class="hidden text-xs font-semibold text-rose-600">Sandi salah. Silakan coba lagi.</p>
+        <button type="submit" class="w-full cursor-pointer rounded-xl bg-gradient-to-r from-teal-600 via-sky-600 to-indigo-600 hover:from-teal-700 hover:to-indigo-700 text-white text-sm font-bold py-2.5 shadow transition">
+          Masuk Aplikasi
+        </button>
+      </form>
+      <p class="text-[11px] text-slate-400">Sandi default: <code class="font-mono text-slate-600">123456</code> (bisa diganti di kode bagian <code class="font-mono">SANDI_MASUK</code>).</p>
+    </div>
+  </div>
+
+  <div id="app-wrapper" class="max-w-7xl mx-auto px-4 py-6 space-y-6 hidden">
 
     <!-- Header Gradasi -->
     <header class="no-print rounded-2xl bg-gradient-to-r from-teal-700 via-sky-700 to-indigo-800 text-white p-6 shadow-xl flex flex-wrap items-center justify-between gap-4">
@@ -49,6 +77,9 @@
         <div class="bg-white/15 backdrop-blur border border-white/25 rounded-full px-4 py-2">
           Aset: <strong id="sum-aset" class="font-bold text-indigo-200">Rp 0</strong>
         </div>
+        <button type="button" id="btn-kunci-app" class="cursor-pointer bg-rose-500/80 hover:bg-rose-600 border border-white/25 rounded-full px-4 py-2 text-xs sm:text-sm font-bold text-white transition">
+          Kunci
+        </button>
       </div>
     </header>
 
@@ -73,10 +104,10 @@
 
     <!-- ==================== 1. TAB AGENDA SURAT ==================== -->
     <section id="panel-surat" class="tab-panel space-y-5">
-     <div class="no-print rounded-2xl bg-white/90 backdrop-blur border border-slate-200/80 p-6 shadow-lg">
-  <h2 id="judul-form-surat" ...>
-    Catat Surat Masuk / Keluar
-  </h2>
+      <div class="no-print rounded-2xl bg-white/90 backdrop-blur border border-slate-200/80 p-6 shadow-lg">
+        <h2 id="judul-form-surat" class="text-lg font-bold bg-gradient-to-r from-teal-700 to-indigo-700 bg-clip-text text-transparent mb-4">
+          Catat Surat Masuk / Keluar
+        </h2>
         <form id="form-surat" class="space-y-4">
           <input type="hidden" id="surat-edit-id" />
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -100,16 +131,12 @@
               <input type="text" id="surat-asal" placeholder="Kecamatan / BPD / Lembaga" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">Penerima</label>
-              <input type="text" id="surat-asal" placeholder="Kecamatan / BPD / Lembaga" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none" />
-            </div>
-            <div>
               <label class="block text-xs font-bold text-slate-600 mb-1">Disposisi</label>
               <input type="text" id="surat-disposisi" placeholder="Diteruskan ke Sekdes" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">(Catatan)</label>
-              <input type="text" id="surat-file" placeholder="" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none" />
+              <label class="block text-xs font-bold text-slate-600 mb-1">Nama File Arsip PDF (Catatan)</label>
+              <input type="text" id="surat-file" placeholder="contoh: 141-045-ds-2026.pdf" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none" />
             </div>
           </div>
           <div>
@@ -128,9 +155,7 @@
       </div>
 
       <div class="print-card rounded-2xl bg-white/90 backdrop-blur border border-slate-200/80 p-6 shadow-lg">
-        <div class="hidden print:block mb-3">
-    <h2 class="text-lg font-bold text-slate-900">BUKU AGENDA SURAT MASUK / KELUAR</h2>
-  </div>
+        <div class="hidden print:block mb-3"><h2 class="text-lg font-bold text-slate-900">BUKU AGENDA SURAT MASUK / KELUAR</h2></div>
         <div class="no-print flex flex-wrap items-center justify-between gap-3 mb-4">
           <div class="flex flex-wrap gap-2">
             <select id="filter-surat-jenis" class="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
@@ -161,7 +186,6 @@
                 <th class="p-3 text-left border-b">No. Surat</th>
                 <th class="p-3 text-left border-b">Jenis</th>
                 <th class="p-3 text-left border-b">Asal / Tujuan</th>
-                <th class="p-3 text-left border-b">Penerima</th>
                 <th class="p-3 text-left border-b">Perihal</th>
                 <th class="p-3 text-left border-b">Disposisi</th>
                 <th class="p-3 text-left border-b">Arsip</th>
@@ -241,9 +265,7 @@
       </div>
 
       <div class="print-card rounded-2xl bg-white/90 backdrop-blur border border-slate-200/80 p-6 shadow-lg">
-        <div class="hidden print:block mb-3">
-    <h2 class="text-lg font-bold text-slate-900">Perencanaan RKPDes</h2>
-  </div>
+        <div class="hidden print:block mb-3"><h2 class="text-lg font-bold text-slate-900">DAFTAR RENCANA KEGIATAN RKPDES</h2></div>
         <div class="no-print flex flex-wrap justify-between items-center gap-3 mb-3">
           <h3 class="text-base font-bold text-slate-800">Daftar Kegiatan RKPDes</h3>
           <div class="flex flex-wrap gap-2">
@@ -346,9 +368,7 @@
       </div>
 
       <div class="print-card rounded-2xl bg-white/90 backdrop-blur border border-slate-200/80 p-6 shadow-lg">
-        <div class="hidden print:block mb-3">
-    <h2 class="text-lg font-bold text-slate-900">Iventaris Aset</h2>
-  </div>
+        <div class="hidden print:block mb-3"><h2 class="text-lg font-bold text-slate-900">DAFTAR INVENTARIS ASET DESA</h2></div>
         <div class="no-print flex flex-wrap justify-between items-center gap-3 mb-4">
           <div class="flex flex-wrap gap-2">
             <select id="filter-aset-kondisi" class="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
@@ -463,9 +483,7 @@
       </div>
 
       <div class="print-card rounded-2xl bg-white/90 backdrop-blur border border-slate-200/80 p-6 shadow-lg space-y-4">
-        <div class="hidden print:block mb-3">
-    <h2 class="text-lg font-bold text-slate-900">APBDES</h2>
-  </div>
+        <div class="hidden print:block mb-3"><h2 class="text-lg font-bold text-slate-900">REKAPITULASI PENYUSUNAN APBDES</h2></div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="rounded-xl p-4 bg-gradient-to-br from-sky-50 to-indigo-50 border border-sky-200/70">
             <span class="text-xs font-bold text-sky-700">Pendapatan (Semula / Perubahan)</span>
@@ -553,6 +571,52 @@
     const statusEl = document.getElementById("status-koneksi");
     statusEl.textContent = "Terhubung";
 
+    // ==================== SANDI MASUK ====================
+    const SANDI_MASUK = "123456";
+    const SANDI_KEY = "sim_kaur_unlocked_v1";
+    const gateEl = document.getElementById("sandi-gate");
+    const appWrapperEl = document.getElementById("app-wrapper");
+    const formSandi = document.getElementById("form-sandi");
+    const inputSandi = document.getElementById("input-sandi");
+    const sandiError = document.getElementById("sandi-error");
+    const btnKunciApp = document.getElementById("btn-kunci-app");
+
+    function bukaAplikasi() {
+      sessionStorage.setItem(SANDI_KEY, "1");
+      gateEl.classList.add("hidden");
+      appWrapperEl.classList.remove("hidden");
+      sandiError.classList.add("hidden");
+      inputSandi.value = "";
+    }
+
+    function kunciAplikasi() {
+      sessionStorage.removeItem(SANDI_KEY);
+      appWrapperEl.classList.add("hidden");
+      gateEl.classList.remove("hidden");
+      sandiError.classList.add("hidden");
+      inputSandi.value = "";
+      setTimeout(() => inputSandi.focus(), 50);
+    }
+
+    if (sessionStorage.getItem(SANDI_KEY) === "1") {
+      bukaAplikasi();
+    } else {
+      setTimeout(() => inputSandi.focus(), 50);
+    }
+
+    formSandi.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (inputSandi.value === SANDI_MASUK) {
+        bukaAplikasi();
+        showNotif("Akses dibuka. Selamat bekerja!");
+      } else {
+        sandiError.classList.remove("hidden");
+        inputSandi.select();
+      }
+    });
+
+    btnKunciApp.addEventListener("click", kunciAplikasi);
+
     const rupiah = (angka) => "Rp " + Math.round(Number(angka) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
     const esc = (str) => String(str ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
 
@@ -591,7 +655,6 @@
         tanggal: document.getElementById("surat-tanggal").value,
         nomor_surat: document.getElementById("surat-nomor").value.trim(),
         jenis: document.getElementById("surat-jenis").value,
-        asal_tujuan: document.getElementById("surat-asal").value.trim(),
         asal_tujuan: document.getElementById("surat-asal").value.trim(),
         perihal: document.getElementById("surat-perihal").value.trim(),
         disposisi: document.getElementById("surat-disposisi").value.trim(),
@@ -639,7 +702,6 @@
           <td class="p-3 font-medium">${esc(d.nomor_surat)}</td>
           <td class="p-3"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-gradient-to-r from-teal-100 to-sky-100 text-teal-800">${esc(d.jenis)}</span></td>
           <td class="p-3">${esc(d.asal_tujuan)}</td>
-          <td class="p-3">${esc(d.penerima)}</td>
           <td class="p-3">${esc(d.perihal)}</td>
           <td class="p-3">${esc(d.disposisi || "-")}</td>
           <td class="p-3">${esc(d.file_nama || "-")}</td>
@@ -659,7 +721,6 @@
       document.getElementById("surat-nomor").value = d.nomor_surat || "";
       document.getElementById("surat-jenis").value = d.jenis || "Masuk";
       document.getElementById("surat-asal").value = d.asal_tujuan || "";
-      document.getElementById("surat-asal").value = d.penerima || "";
       document.getElementById("surat-perihal").value = d.perihal || "";
       document.getElementById("surat-disposisi").value = d.disposisi || "";
       document.getElementById("surat-file").value = d.file_nama || "";
