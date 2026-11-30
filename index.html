@@ -51,6 +51,7 @@
           Masuk Aplikasi
         </button>
       </form>
+      <p class="text-[11px] text-slate-400">Sandi default: <code class="font-mono text-slate-600">123456</code> (bisa diganti di kode bagian <code class="font-mono">SANDI_MASUK</code>).</p>
     </div>
   </div>
 
@@ -134,7 +135,7 @@
               <input type="text" id="surat-disposisi" placeholder="Diteruskan ke Sekdes" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">Penerima</label>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Nama File Arsip PDF (Catatan)</label>
               <input type="text" id="surat-file" placeholder="contoh: 141-045-ds-2026.pdf" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none" />
             </div>
           </div>
@@ -187,7 +188,7 @@
                 <th class="p-3 text-left border-b">Asal / Tujuan</th>
                 <th class="p-3 text-left border-b">Perihal</th>
                 <th class="p-3 text-left border-b">Disposisi</th>
-                <th class="p-3 text-left border-b">Catatan</th>
+                <th class="p-3 text-left border-b">Arsip</th>
                 <th class="no-print p-3 text-left border-b">Aksi</th>
               </tr>
             </thead>
@@ -309,51 +310,58 @@
         </h2>
         <form id="form-aset" class="space-y-4">
           <input type="hidden" id="aset-edit-id" />
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Sheet / Golongan KIB</label>
+              <select id="aset-kib" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
+                <option value="KIB A">KIB A - Tanah</option>
+                <option value="KIB B" selected>KIB B - Peralatan &amp; Mesin</option>
+                <option value="KIB C">KIB C - Gedung &amp; Bangunan</option>
+                <option value="KIB D">KIB D - Jalan, Irigasi &amp; Jaringan</option>
+                <option value="KIB E">KIB E - Aset Tetap Lainnya</option>
+                <option value="KIB F">KIB F - Konstruksi dalam Pengerjaan</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Nama Barang</label>
+              <input type="text" id="aset-nama" placeholder="Laptop / Printer / Tanah Kas Desa" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
             <div>
               <label class="block text-xs font-bold text-slate-600 mb-1">Kode Barang</label>
               <input type="text" id="aset-kode" placeholder="INV-001" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">Nama Barang</label>
-              <input type="text" id="aset-nama" placeholder="Laptop / Printer / Meja Kantor" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+              <label class="block text-xs font-bold text-slate-600 mb-1">NUP</label>
+              <input type="text" id="aset-nup" placeholder="001" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">Kategori</label>
-              <input type="text" id="aset-kategori" placeholder="Peralatan Kantor / Kendaraan" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+              <label class="block text-xs font-bold text-slate-600 mb-1">Merk / Type</label>
+              <input type="text" id="aset-merk" placeholder="Lenovo ThinkPad / Sertifikat / Konstruksi" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-600 mb-1">Tahun Perolehan</label>
               <input type="number" id="aset-tahun" value="2026" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">Jumlah</label>
-              <input type="number" id="aset-jumlah" value="1" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">Satuan</label>
-              <input type="text" id="aset-satuan" value="unit" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-            </div>
-            <div>
               <label class="block text-xs font-bold text-slate-600 mb-1">Nilai Perolehan (Rp)</label>
               <input type="number" id="aset-nilai" value="0" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">Kondisi</label>
-              <select id="aset-kondisi" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
-                <option value="Baik">Baik</option>
-                <option value="Rusak Ringan">Rusak Ringan</option>
-                <option value="Rusak Berat">Rusak Berat</option>
-              </select>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Kondisi B (Baik)</label>
+              <input type="number" id="aset-b" value="1" min="0" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">Lokasi / Pemegang</label>
-              <input type="text" id="aset-lokasi" value="Kantor Desa" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+              <label class="block text-xs font-bold text-slate-600 mb-1">Kondisi RR (Rusak Ringan)</label>
+              <input type="number" id="aset-rr" value="0" min="0" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Kondisi RB (Rusak Berat)</label>
+              <input type="number" id="aset-rb" value="0" min="0" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
             </div>
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">Keterangan</label>
-            <textarea id="aset-ket" rows="2" placeholder="Catatan tambahan aset..." class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"></textarea>
+            <textarea id="aset-ket" rows="2" placeholder="Luas / ukuran / lokasi / catatan tambahan..." class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"></textarea>
           </div>
           <div class="flex flex-wrap gap-2">
             <button type="submit" class="rounded-xl bg-gradient-to-r from-teal-600 via-sky-600 to-indigo-600 text-white text-sm font-bold px-5 py-2.5 shadow">
@@ -366,19 +374,36 @@
         </form>
       </div>
 
-      <div class="print-card rounded-2xl bg-white/90 backdrop-blur border border-slate-200/80 p-6 shadow-lg">
-        <div class="hidden print:block mb-3"><h2 class="text-lg font-bold text-slate-900">DAFTAR INVENTARIS ASET DESA</h2></div>
-        <div class="no-print flex flex-wrap justify-between items-center gap-3 mb-4">
+      <div class="print-card rounded-2xl bg-white/90 backdrop-blur border border-slate-200/80 p-6 shadow-lg space-y-4">
+        <div class="hidden print:block mb-3"><h2 id="judul-print-aset" class="text-lg font-bold text-slate-900">DAFTAR INVENTARISASI ASET DESA</h2></div>
+        <div class="no-print flex flex-wrap justify-between items-center gap-3">
           <div class="flex flex-wrap gap-2">
+            <select id="filter-aset-kib" class="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white font-semibold">
+              <option value="">Semua Sheet / KIB</option>
+              <option value="REKAP">Rekapitulasi per KIB</option>
+              <option value="KIB A">KIB A - Tanah</option>
+              <option value="KIB B">KIB B - Peralatan &amp; Mesin</option>
+              <option value="KIB C">KIB C - Gedung &amp; Bangunan</option>
+              <option value="KIB D">KIB D - Jalan, Irigasi &amp; Jaringan</option>
+              <option value="KIB E">KIB E - Aset Tetap Lainnya</option>
+              <option value="KIB F">KIB F - Konstruksi dalam Pengerjaan</option>
+            </select>
             <select id="filter-aset-kondisi" class="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
               <option value="">Semua Kondisi</option>
-              <option value="Baik">Baik</option>
-              <option value="Rusak Ringan">Rusak Ringan</option>
-              <option value="Rusak Berat">Rusak Berat</option>
+              <option value="B">Ada Baik (B)</option>
+              <option value="RR">Ada Rusak Ringan (RR)</option>
+              <option value="RB">Ada Rusak Berat (RB)</option>
             </select>
-            <input type="text" id="cari-aset" placeholder="Cari kode / nama / lokasi..." class="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white" />
+            <input type="text" id="cari-aset" placeholder="Cari nama / kode / NUP / merk..." class="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white" />
           </div>
           <div class="flex flex-wrap gap-2">
+            <label class="cursor-pointer rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white text-sm font-bold px-4 py-2 shadow hover:opacity-95 transition">
+              Upload Excel
+              <input type="file" id="upload-aset-excel" accept=".xlsx,.xls,.csv" class="hidden" />
+            </label>
+            <button type="button" onclick="window.__downloadTemplateAset()" class="cursor-pointer rounded-xl bg-white border border-slate-300 text-slate-700 text-sm font-bold px-3.5 py-2 shadow-sm hover:bg-slate-50 transition">
+              Template Excel
+            </button>
             <button type="button" onclick="window.__cetakKegiatan('inventaris')" class="cursor-pointer rounded-xl bg-gradient-to-r from-slate-700 to-slate-900 text-white text-sm font-bold px-4 py-2 shadow hover:opacity-95 transition">
               Print Inventaris Aset
             </button>
@@ -390,25 +415,54 @@
             </button>
           </div>
         </div>
-        <h3 class="text-base font-bold text-slate-800 mb-3">Daftar Inventaris Aset Desa</h3>
-        <div class="overflow-x-auto rounded-xl border border-slate-200">
+
+        <h3 id="subjudul-aset" class="text-base font-bold text-slate-800">Daftar Inventaris Aset Desa</h3>
+
+        <!-- Tabel Rekapitulasi per KIB (aktif saat filter = REKAP) -->
+        <div id="wrap-rekap-aset" class="hidden overflow-x-auto rounded-xl border border-slate-200">
           <table class="w-full text-sm border-collapse bg-white">
             <thead class="bg-gradient-to-r from-sky-100 via-teal-50 to-indigo-100 text-slate-800">
               <tr>
-                <th class="p-3 text-left border-b">Kode</th>
-                <th class="p-3 text-left border-b">Nama Barang</th>
-                <th class="p-3 text-left border-b">Kategori</th>
-                <th class="p-3 text-left border-b">Tahun</th>
-                <th class="p-3 text-right border-b">Jumlah</th>
-                <th class="p-3 text-left border-b">Satuan</th>
-                <th class="p-3 text-right border-b">Nilai Perolehan</th>
-                <th class="p-3 text-left border-b">Kondisi</th>
-                <th class="p-3 text-left border-b">Lokasi</th>
-                <th class="p-3 text-left border-b">Keterangan</th>
-                <th class="no-print p-3 text-left border-b">Aksi</th>
+                <th rowspan="2" class="p-2.5 text-center border-b border-r border-slate-300 align-middle">No</th>
+                <th rowspan="2" class="p-2.5 text-left border-b border-r border-slate-300 align-middle">Sheet / Jenis KIB</th>
+                <th rowspan="2" class="p-2.5 text-center border-b border-r border-slate-300 align-middle">Jumlah Item</th>
+                <th rowspan="2" class="p-2.5 text-right border-b border-r border-slate-300 align-middle">Nilai Perolehan (Rp)</th>
+                <th colspan="3" class="p-2 text-center border-b border-r border-slate-300">Kondisi Barang</th>
+              </tr>
+              <tr>
+                <th class="p-1.5 text-center border-b border-r border-slate-300 italic font-semibold w-12">B</th>
+                <th class="p-1.5 text-center border-b border-r border-slate-300 italic font-semibold w-12">RR</th>
+                <th class="p-1.5 text-center border-b border-r border-slate-300 italic font-semibold w-12">RB</th>
               </tr>
             </thead>
-            <tbody id="tbody-aset" class="divide-y divide-slate-100"></tbody>
+            <tbody id="tbody-rekap-aset" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+
+        <!-- Tabel Detail Inventaris -->
+        <div id="wrap-detail-aset" class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-sm border-collapse bg-white">
+            <thead class="bg-gradient-to-r from-sky-100 via-teal-50 to-indigo-100 text-slate-800">
+              <tr>
+                <th rowspan="2" class="p-2.5 text-center border-b border-r border-slate-300 align-middle">No</th>
+                <th rowspan="2" class="p-2.5 text-left border-b border-r border-slate-300 align-middle">KIB</th>
+                <th rowspan="2" class="p-2.5 text-left border-b border-r border-slate-300 align-middle">Nama Barang</th>
+                <th rowspan="2" class="p-2.5 text-left border-b border-r border-slate-300 align-middle">Kode Barang</th>
+                <th rowspan="2" class="p-2.5 text-center border-b border-r border-slate-300 align-middle">NUP</th>
+                <th rowspan="2" class="p-2.5 text-left border-b border-r border-slate-300 align-middle">Merk/Type</th>
+                <th rowspan="2" class="p-2.5 text-center border-b border-r border-slate-300 align-middle">Tahun Perolehan</th>
+                <th rowspan="2" class="p-2.5 text-right border-b border-r border-slate-300 align-middle">Nilai Perolehan (Rp)</th>
+                <th colspan="3" class="p-2 text-center border-b border-r border-slate-300">Kondisi Barang</th>
+                <th rowspan="2" class="p-2.5 text-left border-b border-r border-slate-300 align-middle">Keterangan</th>
+                <th rowspan="2" class="no-print p-2.5 text-left border-b border-slate-300 align-middle">Aksi</th>
+              </tr>
+              <tr>
+                <th class="p-1.5 text-center border-b border-r border-slate-300 italic font-semibold w-12">B</th>
+                <th class="p-1.5 text-center border-b border-r border-slate-300 italic font-semibold w-12">RR</th>
+                <th class="p-1.5 text-center border-b border-r border-slate-300 italic font-semibold w-12">RB</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-aset" class="divide-y divide-slate-200"></tbody>
           </table>
         </div>
       </div>
@@ -624,7 +678,7 @@
       box.textContent = msg;
       box.classList.remove("hidden");
       clearTimeout(window._notifTimer);
-      window._notifTimer = setTimeout(() => box.classList.add("hidden"), 4000);
+      window._notifTimer = setTimeout(() => box.classList.add("hidden"), 4500);
     }
 
     const tabBtns = document.querySelectorAll(".tab-btn");
@@ -657,7 +711,7 @@
         asal_tujuan: document.getElementById("surat-asal").value.trim(),
         perihal: document.getElementById("surat-perihal").value.trim(),
         disposisi: document.getElementById("surat-disposisi").value.trim(),
-        file_nama: document.getElementById("surat-Catatan").value.trim()
+        file_nama: document.getElementById("surat-file").value.trim()
       };
       if (editId) {
         await updateDoc(doc(db, "agenda_surat", editId), payload);
@@ -703,7 +757,7 @@
           <td class="p-3">${esc(d.asal_tujuan)}</td>
           <td class="p-3">${esc(d.perihal)}</td>
           <td class="p-3">${esc(d.disposisi || "-")}</td>
-          <td class="p-3">${esc(d.Catata || "-")}</td>
+          <td class="p-3">${esc(d.file_nama || "-")}</td>
           <td class="no-print p-3 whitespace-nowrap space-x-1">
             <button type="button" onclick="editSurat('${d.id}')" class="px-2.5 py-1 rounded-md text-xs font-bold text-white bg-gradient-to-r from-teal-600 to-sky-600">Edit</button>
             <button type="button" onclick="hapusDoc('agenda_surat','${d.id}','Agenda surat dihapus.')" class="px-2.5 py-1 rounded-md text-xs font-bold text-white bg-gradient-to-r from-rose-600 to-red-600">Hapus</button>
@@ -722,7 +776,7 @@
       document.getElementById("surat-asal").value = d.asal_tujuan || "";
       document.getElementById("surat-perihal").value = d.perihal || "";
       document.getElementById("surat-disposisi").value = d.disposisi || "";
-      document.getElementById("surat-catatan").value = d.file_nama || "";
+      document.getElementById("surat-file").value = d.file_nama || "";
       document.getElementById("judul-form-surat").textContent = "Edit Agenda Surat";
       batalSurat.classList.remove("hidden");
     };
@@ -822,22 +876,84 @@
       updateRkpPreview();
     };
 
-    // ==================== 3. INVENTARIS ASET ====================
+    // ==================== 3. INVENTARIS ASET (REKAP & KIB A - KIB F) ====================
+    const KIB_LIST = [
+      { code: "KIB A", label: "KIB A - Tanah" },
+      { code: "KIB B", label: "KIB B - Peralatan dan Mesin" },
+      { code: "KIB C", label: "KIB C - Gedung dan Bangunan" },
+      { code: "KIB D", label: "KIB D - Jalan, Irigasi, dan Jaringan" },
+      { code: "KIB E", label: "KIB E - Aset Tetap Lainnya" },
+      { code: "KIB F", label: "KIB F - Konstruksi dalam Pengerjaan" }
+    ];
+
+    const SHEET_TO_KIB = {
+      "inv_tanah": "KIB A",
+      "kib a": "KIB A",
+      "inv_kendaraan": "KIB B",
+      "inv_peral & mesin": "KIB B",
+      "inv_peralatan": "KIB B",
+      "kib b": "KIB B",
+      "inv_bangunan": "KIB C",
+      "kib c": "KIB C",
+      "jalan, irigasi & jaringan": "KIB D",
+      "jalan irigasi dan jaringan": "KIB D",
+      "kib d": "KIB D",
+      "aset tetap lainnya": "KIB E",
+      "kib e": "KIB E",
+      "konstruksi": "KIB F",
+      "kib f": "KIB F"
+    };
+
+    const normalizeKibCode = (val) => {
+      const raw = String(val || "").toLowerCase().trim();
+      if (SHEET_TO_KIB[raw]) return SHEET_TO_KIB[raw];
+      if (raw.includes("tanah") || raw.startsWith("kib a")) return "KIB A";
+      if (raw.includes("kendaraan") || raw.includes("peral") || raw.includes("mesin") || raw.startsWith("kib b")) return "KIB B";
+      if (raw.includes("bangunan") || raw.startsWith("kib c")) return "KIB C";
+      if (raw.includes("jalan") || raw.includes("irigasi") || raw.includes("jaringan") || raw.startsWith("kib d")) return "KIB D";
+      if (raw.includes("tetap lain") || raw.startsWith("kib e")) return "KIB E";
+      if (raw.includes("konstruksi") || raw.startsWith("kib f")) return "KIB F";
+      return "KIB B";
+    };
+
     const formAset = document.getElementById("form-aset");
     const batalAset = document.getElementById("batal-aset");
+
+    const normalizeKondisiCounts = (d) => {
+      const hasExplicit = d.kondisi_b !== undefined || d.kondisi_rr !== undefined || d.kondisi_rb !== undefined;
+      if (hasExplicit) {
+        return {
+          b: Math.max(0, parseInt(d.kondisi_b, 10) || 0),
+          rr: Math.max(0, parseInt(d.kondisi_rr, 10) || 0),
+          rb: Math.max(0, parseInt(d.kondisi_rb, 10) || 0)
+        };
+      }
+      const jml = Math.max(0, parseInt(d.jumlah, 10) || 1);
+      if (d.kondisi === "Rusak Ringan") return { b: 0, rr: jml, rb: 0 };
+      if (d.kondisi === "Rusak Berat") return { b: 0, rr: 0, rb: jml };
+      return { b: jml, rr: 0, rb: 0 };
+    };
+
     formAset.addEventListener("submit", async (e) => {
       e.preventDefault();
       const editId = document.getElementById("aset-edit-id").value;
+      const kib = normalizeKibCode(document.getElementById("aset-kib").value);
+      const b = Math.max(0, parseInt(document.getElementById("aset-b").value, 10) || 0);
+      const rr = Math.max(0, parseInt(document.getElementById("aset-rr").value, 10) || 0);
+      const rb = Math.max(0, parseInt(document.getElementById("aset-rb").value, 10) || 0);
       const payload = {
-        kode_barang: document.getElementById("aset-kode").value.trim(),
+        kib,
         nama_barang: document.getElementById("aset-nama").value.trim(),
-        kategori: document.getElementById("aset-kategori").value.trim(),
+        kode_barang: document.getElementById("aset-kode").value.trim(),
+        nup: document.getElementById("aset-nup").value.trim(),
+        merk_type: document.getElementById("aset-merk").value.trim(),
         tahun_perolehan: parseInt(document.getElementById("aset-tahun").value, 10) || 2026,
-        jumlah: Math.max(0, parseInt(document.getElementById("aset-jumlah").value, 10) || 0),
-        satuan: document.getElementById("aset-satuan").value.trim() || "unit",
         nilai_perolehan: Math.max(0, parseInt(document.getElementById("aset-nilai").value, 10) || 0),
-        kondisi: document.getElementById("aset-kondisi").value,
-        lokasi_pemegang: document.getElementById("aset-lokasi").value.trim() || "Kantor Desa",
+        kondisi_b: b,
+        kondisi_rr: rr,
+        kondisi_rb: rb,
+        jumlah: b + rr + rb,
+        kondisi: rb > 0 && b === 0 && rr === 0 ? "Rusak Berat" : (rr > 0 && b === 0 ? "Rusak Ringan" : "Baik"),
         keterangan: document.getElementById("aset-ket").value.trim()
       };
       if (editId) {
@@ -851,24 +967,455 @@
     });
 
     function resetAsetForm() {
+      const currentFilterKib = document.getElementById("filter-aset-kib")?.value;
       formAset.reset();
       document.getElementById("aset-edit-id").value = "";
+      document.getElementById("aset-kib").value = KIB_LIST.some((x) => x.code === currentFilterKib) ? currentFilterKib : "KIB B";
+      document.getElementById("aset-b").value = 1;
+      document.getElementById("aset-rr").value = 0;
+      document.getElementById("aset-rb").value = 0;
       document.getElementById("judul-form-aset").textContent = "Input Inventaris Aset Desa";
       batalAset.classList.add("hidden");
     }
     batalAset.addEventListener("click", resetAsetForm);
 
+    const pickCol = (row, keys) => {
+      for (const k of keys) {
+        const found = Object.keys(row).find((col) => col.toLowerCase().trim() === k.toLowerCase());
+        if (found !== undefined && row[found] !== "") return row[found];
+      }
+      return "";
+    };
+
+    const parseKondisiMark = (val, fallbackCount = 1) => {
+      if (val === undefined || val === null || String(val).trim() === "") return 0;
+      const s = String(val).trim().toLowerCase();
+      if (["v", "✓", "✔", "x", "ya", "ada", "true"].includes(s)) return Math.max(1, fallbackCount);
+      const n = parseInt(s.replace(/[^\d]/g, ""), 10);
+      return Number.isFinite(n) && n > 0 ? n : 0;
+    };
+
+    const parseNilaiRupiah = (val) => {
+      if (typeof val === "number" && Number.isFinite(val)) return Math.max(0, Math.round(val));
+      const str = String(val ?? "").trim();
+      if (!str || str === "-") return 0;
+      // Tangani format seperti "128.000/m" atau "18.500.000,-"
+      const mainPart = str.split("/")[0].replace(/,-$/, "").trim();
+      const digits = mainPart.replace(/[^\d]/g, "");
+      return digits ? Math.max(0, parseInt(digits, 10) || 0) : 0;
+    };
+
+    function parseSheetBlankoLHI(sheet, sheetName, defaultKib) {
+      const grid = window.XLSX.utils.sheet_to_json(sheet, { header: 1, defval: "" });
+      if (!Array.isArray(grid) || !grid.length) return [];
+
+      // Cari baris header utama yang memuat "No" dan kolom nama/jenis barang
+      let headerIdx = -1;
+      let subHeaderIdx = -1;
+      let colMap = {};
+
+      for (let r = 0; r < grid.length; r++) {
+        const row = grid[r].map((c) => String(c ?? "").toLowerCase().trim());
+        const noCol = row.findIndex((c) => c === "no" || c === "nomor");
+        const namaCol = row.findIndex((c) =>
+          c.includes("nama barang") ||
+          c.includes("jenis tanah") ||
+          c.includes("jenis bangunan") ||
+          c.includes("jenis jalan") ||
+          c.includes("jenis barang")
+        );
+        if (noCol !== -1 && namaCol !== -1) {
+          headerIdx = r;
+          row.forEach((cellText, cIdx) => {
+            if (!cellText) return;
+            if (cellText === "no" || cellText === "nomor") colMap.no = cIdx;
+            else if (
+              cellText.includes("nama barang") ||
+              cellText.includes("jenis tanah") ||
+              cellText.includes("jenis bangunan") ||
+              cellText.includes("jenis jalan") ||
+              cellText.includes("jenis barang")
+            ) colMap.nama = cIdx;
+            else if (cellText.includes("kode barang") || cellText === "kode") colMap.kode = cIdx;
+            else if (cellText === "nup") colMap.nup = cIdx;
+            else if (cellText.includes("merk") || cellText.includes("type") || cellText.includes("tipe")) {
+              if (colMap.merk === undefined) colMap.merk = cIdx;
+            }
+            else if (cellText.includes("tahun")) colMap.tahun = cIdx;
+            else if (cellText.includes("nilai")) colMap.nilai = cIdx;
+            else if (cellText.includes("keterangan") || cellText === "ket") colMap.ket = cIdx;
+            else if (cellText.includes("luas") || cellText.includes("ukuran")) colMap.ukuran = cIdx;
+            else if (cellText.includes("alas hak") || cellText.includes("bukti")) colMap.alas = cIdx;
+            else if (cellText.includes("nomor identitas")) colMap.identitas = cIdx;
+          });
+
+          // Cek baris sub-header di bawahnya (misalnya B / RR / RB)
+          for (let sr = r + 1; sr <= Math.min(r + 3, grid.length - 1); sr++) {
+            const subRow = grid[sr].map((c) => String(c ?? "").toLowerCase().trim());
+            if (subRow.includes("b") || subRow.includes("rr") || subRow.includes("rb")) {
+              subHeaderIdx = sr;
+              subRow.forEach((sc, cIdx) => {
+                if (sc === "b") colMap.b = cIdx;
+                if (sc === "rr") colMap.rr = cIdx;
+                if (sc === "rb") colMap.rb = cIdx;
+              });
+              break;
+            }
+          }
+          break;
+        }
+      }
+
+      if (headerIdx === -1) return [];
+
+      const startRow = Math.max(headerIdx + 1, subHeaderIdx + 1);
+      const kib = normalizeKibCode(sheetName) !== "KIB B" || sheetName.toLowerCase().includes("peral") || sheetName.toLowerCase().includes("kendaraan")
+        ? normalizeKibCode(sheetName)
+        : defaultKib;
+
+      const items = [];
+      let currentItem = null;
+
+      const flushCurrent = () => {
+        if (!currentItem) return;
+        const extraNotes = [];
+        if (currentItem._ukuran) extraNotes.push(`Ukuran/Luas: ${currentItem._ukuran}`);
+        if (currentItem._alas) extraNotes.push(`Alas Hak: ${currentItem._alas}`);
+        if (currentItem._identitasList.length) extraNotes.push(currentItem._identitasList.join(" | "));
+        if (currentItem._ket) extraNotes.push(currentItem._ket);
+
+        const b = currentItem.kondisi_b;
+        const rr = currentItem.kondisi_rr;
+        const rb = currentItem.kondisi_rb;
+        const totalUnit = b + rr + rb;
+
+        items.push({
+          kib: currentItem.kib,
+          nama_barang: currentItem.nama_barang,
+          kode_barang: currentItem.kode_barang,
+          nup: currentItem.nup,
+          merk_type: currentItem.merk_type,
+          tahun_perolehan: currentItem.tahun_perolehan,
+          nilai_perolehan: currentItem.nilai_perolehan,
+          kondisi_b: b,
+          kondisi_rr: rr,
+          kondisi_rb: rb,
+          jumlah: totalUnit > 0 ? totalUnit : 1,
+          keterangan: extraNotes.join("; ")
+        });
+        currentItem = null;
+      };
+
+      for (let r = startRow; r < grid.length; r++) {
+        const row = grid[r];
+        const firstTexts = row.slice(0, 4).map((c) => String(c ?? "").trim().toLowerCase());
+        if (firstTexts.some((t) => t.startsWith("jumlah") || t.startsWith("petunjuk pengisian") || t.startsWith("kepala desa") || t.startsWith("sangen,"))) {
+          flushCurrent();
+          break;
+        }
+
+        const rawNo = colMap.no !== undefined ? String(row[colMap.no] ?? "").trim() : "";
+        const rawNama = colMap.nama !== undefined ? String(row[colMap.nama] ?? "").trim() : "";
+
+        // Lewati baris placeholder ...(3)…
+        if (rawNo.includes("...") || rawNama.includes("...")) continue;
+
+        const isNumberedRow = /^\d+$/.test(rawNo);
+
+        if (isNumberedRow) {
+          flushCurrent();
+          if (!rawNama) continue;
+
+          const kode = colMap.kode !== undefined ? String(row[colMap.kode] ?? "").trim() : "";
+          const nup = colMap.nup !== undefined ? String(row[colMap.nup] ?? "").trim() : "";
+          const merk = colMap.merk !== undefined ? String(row[colMap.merk] ?? "").trim() : "";
+          const tahunRaw = colMap.tahun !== undefined ? parseInt(String(row[colMap.tahun] ?? "").replace(/[^\d]/g, ""), 10) : NaN;
+          const tahun = Number.isFinite(tahunRaw) && tahunRaw >= 1900 && tahunRaw <= 2100 ? tahunRaw : 2024;
+          const nilai = colMap.nilai !== undefined ? parseNilaiRupiah(row[colMap.nilai]) : 0;
+          const ket = colMap.ket !== undefined ? String(row[colMap.ket] ?? "").trim() : "";
+          const ukuran = colMap.ukuran !== undefined ? String(row[colMap.ukuran] ?? "").trim() : "";
+          const alas = colMap.alas !== undefined ? String(row[colMap.alas] ?? "").trim() : "";
+
+          let b = colMap.b !== undefined ? parseKondisiMark(row[colMap.b], 1) : 0;
+          let rr = colMap.rr !== undefined ? parseKondisiMark(row[colMap.rr], 1) : 0;
+          let rb = colMap.rb !== undefined ? parseKondisiMark(row[colMap.rb], 1) : 0;
+          if (b === 0 && rr === 0 && rb === 0) b = 1;
+
+          currentItem = {
+            kib,
+            nama_barang: rawNama,
+            kode_barang: kode || `${kib.replace(/\s+/g, "")}-${rawNo.padStart(3, "0")}`,
+            nup: nup || rawNo.padStart(3, "0"),
+            merk_type: merk,
+            tahun_perolehan: tahun,
+            nilai_perolehan: nilai,
+            kondisi_b: b,
+            kondisi_rr: rr,
+            kondisi_rb: rb,
+            _ket: ket,
+            _ukuran: ukuran,
+            _alas: alas,
+            _identitasList: []
+          };
+        } else if (currentItem) {
+          // Baris lanjutan kendaraan (No. Polisi, No. Mesin, No. Rangka, No. BPKB) atau lanjutan merk/type
+          const extraMerk = colMap.merk !== undefined ? String(row[colMap.merk] ?? "").trim() : "";
+          if (extraMerk && !currentItem.merk_type.toLowerCase().includes(extraMerk.toLowerCase())) {
+            currentItem.merk_type = currentItem.merk_type ? `${currentItem.merk_type} (${extraMerk})` : extraMerk;
+          }
+
+          const labelCol = colMap.identitas !== undefined ? colMap.identitas : (colMap.tahun !== undefined ? colMap.tahun + 1 : -1);
+          if (labelCol !== -1) {
+            const lbl = String(row[labelCol] ?? "").trim();
+            const val = String(row[labelCol + 2] ?? row[labelCol + 1] ?? "").trim();
+            if (lbl && val && val !== ":") {
+              currentItem._identitasList.push(`${lbl.replace(/:$/, "")}: ${val}`);
+            }
+          }
+        }
+      }
+
+      flushCurrent();
+      return items;
+    }
+
+    window.__downloadTemplateAset = () => {
+      if (!window.XLSX) return showNotif("Library Excel belum siap.");
+      const templateRows = [
+        {
+          "No": 1,
+          "KIB": "KIB A",
+          "Nama Barang": "Tanah Kas Desa",
+          "Kode Barang": "KIBA-001",
+          "NUP": "001",
+          "Merk/Type": "Sertifikat Desa",
+          "Tahun Perolehan": 2020,
+          "Nilai Perolehan (Rp)": 150000000,
+          "B": 1,
+          "RR": 0,
+          "RB": 0,
+          "Keterangan": "Luas 2.500 m2"
+        },
+        {
+          "No": 2,
+          "KIB": "KIB B",
+          "Nama Barang": "Laptop Dinas",
+          "Kode Barang": "KIBB-001",
+          "NUP": "001",
+          "Merk/Type": "Lenovo ThinkPad",
+          "Tahun Perolehan": 2026,
+          "Nilai Perolehan (Rp)": 7500000,
+          "B": 1,
+          "RR": 0,
+          "RB": 0,
+          "Keterangan": "Pengadaan tahun berjalan"
+        }
+      ];
+      const ws = window.XLSX.utils.json_to_sheet(templateRows);
+      const wb = window.XLSX.utils.book_new();
+      window.XLSX.utils.book_append_sheet(wb, ws, "TemplateAset");
+      window.XLSX.writeFile(wb, "Template_Inventaris_Aset.xlsx");
+    };
+
+    const inputUploadAset = document.getElementById("upload-aset-excel");
+    inputUploadAset?.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (!window.XLSX) {
+        showNotif("Library SheetJS (XLSX) belum termuat.");
+        e.target.value = "";
+        return;
+      }
+
+      try {
+        const activeKibFilter = document.getElementById("filter-aset-kib")?.value || "";
+        const defaultKib = KIB_LIST.some((x) => x.code === activeKibFilter) ? activeKibFilter : "KIB B";
+
+        const buffer = await file.arrayBuffer();
+        const wb = window.XLSX.read(buffer, { type: "array" });
+
+        let validItems = [];
+
+        // Coba baca semua sheet dengan parser blanko LHI (multi-sheet & header di baris tengah)
+        for (const sName of wb.SheetNames) {
+          const lowerSheet = sName.toLowerCase().trim();
+          if (lowerSheet.startsWith("sheet") || lowerSheet.includes("tdk ditemukan")) continue;
+          const sheetItems = parseSheetBlankoLHI(wb.Sheets[sName], sName, defaultKib);
+          if (sheetItems.length) {
+            validItems = validItems.concat(sheetItems);
+          }
+        }
+
+        // Fallback jika file Excel berupa tabel datar standar di sheet pertama
+        if (!validItems.length && wb.SheetNames.length) {
+          const firstSheet = wb.SheetNames[0];
+          const rows = window.XLSX.utils.sheet_to_json(wb.Sheets[firstSheet], { defval: "" });
+          validItems = rows
+            .map((r) => {
+              const kode = String(pickCol(r, ["Kode Barang", "Kode"])).trim();
+              const nama = String(pickCol(r, ["Nama Barang", "Nama", "Jenis Tanah", "Jenis Bangunan"])).trim();
+              if (!kode && !nama) return null;
+
+              const rawKib = pickCol(r, ["KIB", "Sheet", "Golongan", "Jenis KIB"]);
+              const kib = rawKib ? normalizeKibCode(rawKib) : defaultKib;
+
+              const rawB = pickCol(r, ["B", "Kondisi B", "Baik"]);
+              const rawRR = pickCol(r, ["RR", "Kondisi RR", "Rusak Ringan"]);
+              const rawRB = pickCol(r, ["RB", "Kondisi RB", "Rusak Berat"]);
+
+              let b = parseKondisiMark(rawB, 1);
+              let rr = parseKondisiMark(rawRR, 1);
+              let rb = parseKondisiMark(rawRB, 1);
+
+              if (rawB === "" && rawRR === "" && rawRB === "") {
+                const jml = Math.max(1, parseInt(pickCol(r, ["Jumlah"]), 10) || 1);
+                const rawKondisi = String(pickCol(r, ["Kondisi"])).trim();
+                if (rawKondisi === "Rusak Ringan") rr = jml;
+                else if (rawKondisi === "Rusak Berat") rb = jml;
+                else b = jml;
+              } else if (b === 0 && rr === 0 && rb === 0) {
+                b = 1;
+              }
+
+              return {
+                kib,
+                nama_barang: nama || "Aset Tanpa Nama",
+                kode_barang: kode || "INV-IMPORT",
+                nup: String(pickCol(r, ["NUP"]) || "").trim(),
+                merk_type: String(pickCol(r, ["Merk/Type", "Merk", "Type", "Kategori"]) || "").trim(),
+                tahun_perolehan: parseInt(pickCol(r, ["Tahun Perolehan", "Tahun"]), 10) || 2026,
+                nilai_perolehan: parseNilaiRupiah(pickCol(r, ["Nilai Perolehan (Rp)", "Nilai Perolehan", "Nilai (Rp)", "Nilai"])),
+                kondisi_b: b,
+                kondisi_rr: rr,
+                kondisi_rb: rb,
+                jumlah: b + rr + rb,
+                keterangan: String(pickCol(r, ["Keterangan", "Ket", "Lokasi / Pemegang", "Lokasi"]) || "").trim()
+              };
+            })
+            .filter(Boolean);
+        }
+
+        if (!validItems.length) {
+          showNotif("Tidak ada baris data aset yang valid ditemukan di file Excel.");
+          e.target.value = "";
+          return;
+        }
+
+        for (const item of validItems) {
+          await addDoc(collection(db, "inventaris_aset"), { ...item, created_at: serverTimestamp() });
+        }
+        showNotif(`${validItems.length} data inventaris aset berhasil diupload ke Firestore.`);
+      } catch (err) {
+        console.error(err);
+        showNotif("Gagal membaca file Excel. Pastikan format file sesuai.");
+      } finally {
+        e.target.value = "";
+      }
+    });
+
     function getFilteredAsetRows() {
+      const fKib = document.getElementById("filter-aset-kib").value;
       const fKondisi = document.getElementById("filter-aset-kondisi").value;
       const fCari = document.getElementById("cari-aset").value.toLowerCase().trim();
       return asetData.filter((d) => {
-        if (fKondisi && d.kondisi !== fKondisi) return false;
-        if (fCari && !`${d.kode_barang} ${d.nama_barang} ${d.lokasi_pemegang}`.toLowerCase().includes(fCari)) return false;
+        const kibCode = normalizeKibCode(d.kib);
+        if (fKib && fKib !== "REKAP" && kibCode !== fKib) return false;
+        const c = normalizeKondisiCounts(d);
+        if (fKondisi === "B" && c.b <= 0) return false;
+        if (fKondisi === "RR" && c.rr <= 0) return false;
+        if (fKondisi === "RB" && c.rb <= 0) return false;
+        if (fCari && !`${kibCode} ${d.nama_barang} ${d.kode_barang} ${d.nup || ""} ${d.merk_type || ""} ${d.keterangan || ""}`.toLowerCase().includes(fCari)) return false;
         return true;
       });
     }
 
+    function buildRekapKibRows() {
+      const baseRows = asetData.filter((d) => {
+        const fKondisi = document.getElementById("filter-aset-kondisi").value;
+        const fCari = document.getElementById("cari-aset").value.toLowerCase().trim();
+        const kibCode = normalizeKibCode(d.kib);
+        const c = normalizeKondisiCounts(d);
+        if (fKondisi === "B" && c.b <= 0) return false;
+        if (fKondisi === "RR" && c.rr <= 0) return false;
+        if (fKondisi === "RB" && c.rb <= 0) return false;
+        if (fCari && !`${kibCode} ${d.nama_barang} ${d.kode_barang} ${d.nup || ""} ${d.merk_type || ""} ${d.keterangan || ""}`.toLowerCase().includes(fCari)) return false;
+        return true;
+      });
+
+      return KIB_LIST.map((item, idx) => {
+        const matching = baseRows.filter((d) => normalizeKibCode(d.kib) === item.code);
+        let nilai = 0, b = 0, rr = 0, rb = 0;
+        matching.forEach((d) => {
+          const c = normalizeKondisiCounts(d);
+          nilai += Number(d.nilai_perolehan) || 0;
+          b += c.b;
+          rr += c.rr;
+          rb += c.rb;
+        });
+        return {
+          no: idx + 1,
+          kib: item.code,
+          label: item.label,
+          jumlahItem: matching.length,
+          nilai,
+          b,
+          rr,
+          rb
+        };
+      });
+    }
+
     function renderAset() {
+      const fKib = document.getElementById("filter-aset-kib").value;
+      const isRekap = fKib === "REKAP";
+      const kibObj = KIB_LIST.find((x) => x.code === fKib);
+      const judulText = isRekap
+        ? "REKAPITULASI INVENTARISASI ASET DESA"
+        : (kibObj ? `DAFTAR INVENTARISASI ASET DESA (${kibObj.label.toUpperCase()})` : "DAFTAR INVENTARISASI ASET DESA");
+
+      document.getElementById("judul-print-aset").textContent = judulText;
+      document.getElementById("subjudul-aset").textContent = isRekap
+        ? "Rekapitulasi Inventaris Aset per KIB"
+        : (kibObj ? `Daftar Aset - ${kibObj.label}` : "Daftar Inventaris Aset Desa (Semua KIB)");
+
+      document.getElementById("wrap-rekap-aset").classList.toggle("hidden", !isRekap);
+      document.getElementById("wrap-detail-aset").classList.toggle("hidden", isRekap);
+
+      if (isRekap) {
+        const rekapRows = buildRekapKibRows();
+        let totNilai = 0, totB = 0, totRR = 0, totRB = 0, totItem = 0;
+        rekapRows.forEach((r) => {
+          totItem += r.jumlahItem;
+          totNilai += r.nilai;
+          totB += r.b;
+          totRR += r.rr;
+          totRB += r.rb;
+        });
+        document.getElementById("sum-aset").textContent = rupiah(totNilai);
+
+        document.getElementById("tbody-rekap-aset").innerHTML =
+          rekapRows.map((r) => `
+            <tr class="hover:bg-sky-50/60">
+              <td class="p-2.5 text-center border-r border-slate-200">${r.no}</td>
+              <td class="p-2.5 font-semibold border-r border-slate-200">${esc(r.label)}</td>
+              <td class="p-2.5 text-center border-r border-slate-200">${r.jumlahItem}</td>
+              <td class="p-2.5 text-right font-semibold border-r border-slate-200">${rupiah(r.nilai)}</td>
+              <td class="p-2.5 text-center border-r border-slate-200 font-semibold text-emerald-700">${r.b}</td>
+              <td class="p-2.5 text-center border-r border-slate-200 font-semibold text-amber-700">${r.rr}</td>
+              <td class="p-2.5 text-center border-r border-slate-200 font-semibold text-rose-700">${r.rb}</td>
+            </tr>
+          `).join("") +
+          `<tr class="bg-slate-100 font-bold">
+            <td colspan="2" class="p-2.5 text-center border-r border-slate-300">JUMLAH TOTAL</td>
+            <td class="p-2.5 text-center border-r border-slate-300">${totItem}</td>
+            <td class="p-2.5 text-right border-r border-slate-300">${rupiah(totNilai)}</td>
+            <td class="p-2.5 text-center border-r border-slate-300 text-emerald-800">${totB}</td>
+            <td class="p-2.5 text-center border-r border-slate-300 text-amber-800">${totRR}</td>
+            <td class="p-2.5 text-center border-r border-slate-300 text-rose-800">${totRB}</td>
+          </tr>`;
+        return;
+      }
+
       const rows = getFilteredAsetRows();
 
       let totalAset = 0;
@@ -877,51 +1424,57 @@
 
       const tbody = document.getElementById("tbody-aset");
       if (!rows.length) {
-        tbody.innerHTML = `<tr><td colspan="11" class="p-4 text-center text-slate-500">Belum ada data inventaris aset.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="13" class="p-4 text-center text-slate-500">Belum ada data inventaris aset.</td></tr>`;
         return;
       }
-      const badgeClass = (k) => k === "Baik"
-        ? "bg-emerald-100 text-emerald-800"
-        : (k === "Rusak Ringan" ? "bg-amber-100 text-amber-800" : "bg-rose-100 text-rose-800");
 
-      tbody.innerHTML = rows.map((d) => `
-        <tr class="hover:bg-sky-50/60">
-          <td class="p-3 font-mono text-xs">${esc(d.kode_barang)}</td>
-          <td class="p-3 font-medium">${esc(d.nama_barang)}</td>
-          <td class="p-3">${esc(d.kategori)}</td>
-          <td class="p-3">${esc(d.tahun_perolehan)}</td>
-          <td class="p-3 text-right">${esc(d.jumlah)}</td>
-          <td class="p-3">${esc(d.satuan)}</td>
-          <td class="p-3 text-right font-semibold">${rupiah(d.nilai_perolehan)}</td>
-          <td class="p-3"><span class="px-2.5 py-1 rounded-full text-xs font-bold ${badgeClass(d.kondisi)}">${esc(d.kondisi)}</span></td>
-          <td class="p-3">${esc(d.lokasi_pemegang)}</td>
-          <td class="p-3">${esc(d.keterangan || "-")}</td>
-          <td class="no-print p-3 whitespace-nowrap space-x-1">
-            <button type="button" onclick="editAset('${d.id}')" class="px-2.5 py-1 rounded-md text-xs font-bold text-white bg-gradient-to-r from-teal-600 to-sky-600">Edit</button>
-            <button type="button" onclick="hapusDoc('inventaris_aset','${d.id}','Data aset dihapus.')" class="px-2.5 py-1 rounded-md text-xs font-bold text-white bg-gradient-to-r from-rose-600 to-red-600">Hapus</button>
-          </td>
-        </tr>
-      `).join("");
+      tbody.innerHTML = rows.map((d, idx) => {
+        const c = normalizeKondisiCounts(d);
+        const kibCode = normalizeKibCode(d.kib);
+        return `
+          <tr class="hover:bg-sky-50/60">
+            <td class="p-2.5 text-center border-r border-slate-200">${idx + 1}</td>
+            <td class="p-2.5 border-r border-slate-200 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800">${esc(kibCode)}</span></td>
+            <td class="p-2.5 font-medium border-r border-slate-200">${esc(d.nama_barang)}</td>
+            <td class="p-2.5 font-mono text-xs border-r border-slate-200">${esc(d.kode_barang)}</td>
+            <td class="p-2.5 text-center border-r border-slate-200">${esc(d.nup || "-")}</td>
+            <td class="p-2.5 border-r border-slate-200">${esc(d.merk_type || "-")}</td>
+            <td class="p-2.5 text-center border-r border-slate-200">${esc(d.tahun_perolehan)}</td>
+            <td class="p-2.5 text-right font-semibold border-r border-slate-200">${rupiah(d.nilai_perolehan)}</td>
+            <td class="p-2.5 text-center border-r border-slate-200 font-semibold text-emerald-700">${c.b}</td>
+            <td class="p-2.5 text-center border-r border-slate-200 font-semibold text-amber-700">${c.rr}</td>
+            <td class="p-2.5 text-center border-r border-slate-200 font-semibold text-rose-700">${c.rb}</td>
+            <td class="p-2.5 border-r border-slate-200">${esc(d.keterangan || "-")}</td>
+            <td class="no-print p-2.5 whitespace-nowrap space-x-1">
+              <button type="button" onclick="editAset('${d.id}')" class="px-2.5 py-1 rounded-md text-xs font-bold text-white bg-gradient-to-r from-teal-600 to-sky-600">Edit</button>
+              <button type="button" onclick="hapusDoc('inventaris_aset','${d.id}','Data aset dihapus.')" class="px-2.5 py-1 rounded-md text-xs font-bold text-white bg-gradient-to-r from-rose-600 to-red-600">Hapus</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
     }
 
     window.editAset = (id) => {
       const d = asetData.find((x) => x.id === id);
       if (!d) return;
+      const c = normalizeKondisiCounts(d);
       document.getElementById("aset-edit-id").value = d.id;
-      document.getElementById("aset-kode").value = d.kode_barang || "";
+      document.getElementById("aset-kib").value = normalizeKibCode(d.kib);
       document.getElementById("aset-nama").value = d.nama_barang || "";
-      document.getElementById("aset-kategori").value = d.kategori || "";
+      document.getElementById("aset-kode").value = d.kode_barang || "";
+      document.getElementById("aset-nup").value = d.nup || "";
+      document.getElementById("aset-merk").value = d.merk_type || "";
       document.getElementById("aset-tahun").value = d.tahun_perolehan ?? 2026;
-      document.getElementById("aset-jumlah").value = d.jumlah ?? 1;
-      document.getElementById("aset-satuan").value = d.satuan || "unit";
       document.getElementById("aset-nilai").value = d.nilai_perolehan ?? 0;
-      document.getElementById("aset-kondisi").value = d.kondisi || "Baik";
-      document.getElementById("aset-lokasi").value = d.lokasi_pemegang || "Kantor Desa";
+      document.getElementById("aset-b").value = c.b;
+      document.getElementById("aset-rr").value = c.rr;
+      document.getElementById("aset-rb").value = c.rb;
       document.getElementById("aset-ket").value = d.keterangan || "";
       document.getElementById("judul-form-aset").textContent = "Edit Inventaris Aset";
       batalAset.classList.remove("hidden");
     };
 
+    document.getElementById("filter-aset-kib").addEventListener("change", renderAset);
     document.getElementById("filter-aset-kondisi").addEventListener("change", renderAset);
     document.getElementById("cari-aset").addEventListener("input", renderAset);
 
@@ -996,37 +1549,79 @@
       }
 
       if (kegiatan === "inventaris") {
+        const fKib = document.getElementById("filter-aset-kib").value;
+        const suffix = fKib ? `_${fKib.replace(/\s+/g, "_")}` : "_Semua_KIB";
+
+        if (fKib === "REKAP") {
+          const rekapRows = buildRekapKibRows();
+          let totItem = 0, totNilai = 0, totB = 0, totRR = 0, totRB = 0;
+          const rows = rekapRows.map((r) => {
+            totItem += r.jumlahItem;
+            totNilai += r.nilai;
+            totB += r.b;
+            totRR += r.rr;
+            totRB += r.rb;
+            return {
+              "No": r.no,
+              "Sheet / Jenis KIB": r.label,
+              "Jumlah Item": r.jumlahItem,
+              "Nilai Perolehan (Rp)": r.nilai,
+              "B": r.b,
+              "RR": r.rr,
+              "RB": r.rb
+            };
+          });
+          rows.push({
+            "No": "",
+            "Sheet / Jenis KIB": "JUMLAH TOTAL",
+            "Jumlah Item": totItem,
+            "Nilai Perolehan (Rp)": totNilai,
+            "B": totB,
+            "RR": totRR,
+            "RB": totRB
+          });
+          return { rows, baseName: "Inventaris_Aset_Rekap", sheetName: "RekapAset", label: "Rekapitulasi Inventaris Aset" };
+        }
+
         const rowsList = getFilteredAsetRows();
-        let totNilai = 0;
-        const rows = rowsList.map((d) => {
+        let totNilai = 0, totB = 0, totRR = 0, totRB = 0;
+        const rows = rowsList.map((d, idx) => {
           const n = Math.round(Number(d.nilai_perolehan) || 0);
+          const c = normalizeKondisiCounts(d);
           totNilai += n;
+          totB += c.b;
+          totRR += c.rr;
+          totRB += c.rb;
           return {
-            "Kode Barang": d.kode_barang ?? "",
+            "No": idx + 1,
+            "KIB": normalizeKibCode(d.kib),
             "Nama Barang": d.nama_barang ?? "",
-            Kategori: d.kategori ?? "",
+            "Kode Barang": d.kode_barang ?? "",
+            "NUP": d.nup ?? "",
+            "Merk/Type": d.merk_type ?? "",
             "Tahun Perolehan": d.tahun_perolehan ?? "",
-            Jumlah: Number(d.jumlah) || 0,
-            Satuan: d.satuan ?? "",
-            "Nilai Perolehan": n,
-            Kondisi: d.kondisi ?? "",
-            "Lokasi / Pemegang": d.lokasi_pemegang ?? "",
-            Keterangan: d.keterangan ?? ""
+            "Nilai Perolehan (Rp)": n,
+            "B": c.b,
+            "RR": c.rr,
+            "RB": c.rb,
+            "Keterangan": d.keterangan ?? ""
           };
         });
         rows.push({
-          "Kode Barang": "",
+          "No": "",
+          "KIB": "",
           "Nama Barang": "JUMLAH TOTAL",
-          Kategori: "",
+          "Kode Barang": "",
+          "NUP": "",
+          "Merk/Type": "",
           "Tahun Perolehan": "",
-          Jumlah: "",
-          Satuan: "",
-          "Nilai Perolehan": totNilai,
-          Kondisi: "",
-          "Lokasi / Pemegang": "",
-          Keterangan: ""
+          "Nilai Perolehan (Rp)": totNilai,
+          "B": totB,
+          "RR": totRR,
+          "RB": totRB,
+          "Keterangan": ""
         });
-        return { rows, baseName: "Inventaris_Aset", sheetName: "InventarisAset", label: "Inventaris Aset" };
+        return { rows, baseName: `Inventaris_Aset${suffix}`, sheetName: "InventarisAset", label: `Inventaris Aset (${fKib || "Semua"})` };
       }
 
       const rowsList = getFilteredApbRows();
