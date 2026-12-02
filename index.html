@@ -23,6 +23,9 @@
 
       body[data-print-tab="apbdes"] .tab-panel:not(#panel-apbdes) { display: none !important; }
       body[data-print-tab="apbdes"] #panel-apbdes { display: block !important; }
+
+      body[data-print-tab="sppd"] .tab-panel:not(#panel-sppd) { display: none !important; }
+      body[data-print-tab="sppd"] #panel-sppd { display: block !important; }
     }
     #sandi-gate {
       backdrop-filter: blur(8px);
@@ -65,7 +68,7 @@
           <span id="status-koneksi" class="text-emerald-200">Terhubung</span>
         </div>
         <h1 class="text-2xl font-bold tracking-tight">SIM Kaur Umum &amp; Perencanaan Desa</h1>
-        <p class="text-sm text-sky-100">Agenda Surat, Perencanaan RKPDes, Inventaris Aset, &amp; Penyusunan APBDes</p>
+        <p class="text-sm text-sky-100">Agenda Surat, Perencanaan RKPDes, Inventaris Aset, Penyusunan APBDes &amp; Kas SPPD</p>
       </div>
       <div class="flex flex-wrap gap-2.5 text-xs sm:text-sm">
         <div class="bg-white/15 backdrop-blur border border-white/25 rounded-full px-4 py-2">
@@ -76,6 +79,9 @@
         </div>
         <div class="bg-white/15 backdrop-blur border border-white/25 rounded-full px-4 py-2">
           Aset: <strong id="sum-aset" class="font-bold text-indigo-200">Rp 0</strong>
+        </div>
+        <div class="bg-white/15 backdrop-blur border border-white/25 rounded-full px-4 py-2">
+          Saldo SPPD: <strong id="sum-sppd" class="font-bold text-amber-200">Rp 0</strong>
         </div>
         <button type="button" id="btn-kunci-app" class="cursor-pointer bg-rose-500/80 hover:bg-rose-600 border border-white/25 rounded-full px-4 py-2 text-xs sm:text-sm font-bold text-white transition">
           Kunci
@@ -99,6 +105,9 @@
       </button>
       <button type="button" data-tab="apbdes" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition text-slate-600 hover:bg-sky-50">
         4. Penyusunan APBDes
+      </button>
+      <button type="button" data-tab="sppd" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition text-slate-600 hover:bg-sky-50">
+        5. Buku Kas SPPD
       </button>
     </nav>
 
@@ -474,7 +483,7 @@
         </h2>
         <form id="form-apb" class="space-y-4">
           <input type="hidden" id="apb-edit-id" />
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div>
               <label class="block text-xs font-bold text-slate-600 mb-1">Tahun Anggaran</label>
               <input type="number" id="apb-tahun" value="2026" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
@@ -500,27 +509,28 @@
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-600 mb-1">Anggaran Semula / Murni (Rp)</label>
-              <input type="number" id="apb-semula" value="0" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+              <input type="number" id="apb-semula" value="0" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 font-semibold" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">Volume (Perubahan)</label>
-              <input type="number" step="0.01" id="apb-vol" value="1" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+              <label class="block text-xs font-bold text-slate-600 mb-1">Anggaran Perubahan (Rp)</label>
+              <input type="number" id="apb-perubahan" value="0" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-emerald-700 font-semibold" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">Satuan</label>
-              <input type="text" id="apb-satuan" value="paket" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">Harga Satuan Perubahan (Rp)</label>
-              <input type="number" id="apb-harga" value="0" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+              <label class="block text-xs font-bold text-slate-600 mb-1">Volume &amp; Satuan</label>
+              <div class="flex gap-2">
+                <input type="number" step="0.01" id="apb-vol" value="1" required class="w-24 rounded-lg border border-slate-300 px-2.5 py-2 text-sm" />
+                <input type="text" id="apb-satuan" value="paket" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+              </div>
             </div>
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">Uraian</label>
             <textarea id="apb-uraian" rows="2" placeholder="Uraian kegiatan / rekening anggaran..." required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"></textarea>
           </div>
-          <div class="rounded-xl bg-gradient-to-r from-teal-50 via-sky-50 to-indigo-50 border border-dashed border-sky-300 px-4 py-2.5 text-sm">
-            Perkiraan Anggaran Perubahan: <strong id="apb-preview" class="text-sky-800">Rp 0</strong>
+          <div class="rounded-xl bg-gradient-to-r from-teal-50 via-sky-50 to-indigo-50 border border-dashed border-sky-300 px-4 py-2.5 text-sm flex flex-wrap items-center gap-4">
+            <span>Semula: <strong id="apb-preview-semula" class="text-slate-900">Rp 0</strong></span>
+            <span>Perubahan: <strong id="apb-preview" class="text-emerald-700">Rp 0</strong></span>
+            <span>Selisih: <strong id="apb-preview-selisih" class="text-rose-700">Rp 0</strong></span>
           </div>
           <div class="flex flex-wrap gap-2">
             <button type="submit" id="btn-submit-apb" class="cursor-pointer rounded-xl bg-gradient-to-r from-teal-600 via-sky-600 to-indigo-600 text-white text-sm font-bold px-5 py-2.5 shadow">
@@ -538,15 +548,15 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="rounded-xl p-4 bg-gradient-to-br from-sky-50 to-indigo-50 border border-sky-200/70">
             <span class="text-xs font-bold text-sky-700">Pendapatan (Semula / Perubahan)</span>
-            <div id="rekap-pendapatan" class="text-sm font-bold text-slate-800 mt-1">Rp 0 / Rp 0</div>
+            <div id="rekap-pendapatan" class="text-sm font-bold mt-1"><span class="text-slate-900">Rp 0</span> / <span class="text-emerald-700">Rp 0</span></div>
           </div>
           <div class="rounded-xl p-4 bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200/70">
             <span class="text-xs font-bold text-emerald-700">Belanja (Semula / Perubahan)</span>
-            <div id="rekap-belanja" class="text-sm font-bold text-slate-800 mt-1">Rp 0 / Rp 0</div>
+            <div id="rekap-belanja" class="text-sm font-bold mt-1"><span class="text-slate-900">Rp 0</span> / <span class="text-emerald-700">Rp 0</span></div>
           </div>
           <div class="rounded-xl p-4 bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-200/70">
             <span class="text-xs font-bold text-indigo-700">Surplus / (Defisit) Perubahan</span>
-            <div id="rekap-surplus" class="text-sm font-bold text-slate-800 mt-1">Rp 0</div>
+            <div id="rekap-surplus" class="text-sm font-bold text-rose-700 mt-1">Rp 0</div>
           </div>
         </div>
 
@@ -619,7 +629,6 @@
                 <th class="p-3 text-left border-b">Sumber Dana</th>
                 <th class="p-3 text-right border-b">Vol</th>
                 <th class="p-3 text-left border-b">Satuan</th>
-                <th class="p-3 text-right border-b">Harga Satuan</th>
                 <th class="p-3 text-right border-b">Semula (Rp)</th>
                 <th class="p-3 text-right border-b">Perubahan (Rp)</th>
                 <th class="p-3 text-right border-b">Selisih (Rp)</th>
@@ -627,6 +636,141 @@
               </tr>
             </thead>
             <tbody id="tbody-apb" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. TAB BUKU KAS SPPD ==================== -->
+    <section id="panel-sppd" class="tab-panel hidden space-y-5">
+      <div id="card-form-sppd" class="no-print rounded-2xl bg-white/90 backdrop-blur border border-slate-200/80 p-6 shadow-lg transition">
+        <h2 id="judul-form-sppd" class="text-lg font-bold bg-gradient-to-r from-teal-700 to-indigo-700 bg-clip-text text-transparent mb-4">
+          Form Input &amp; Edit SPPD / Kas
+        </h2>
+        <form id="form-sppd" class="space-y-4">
+          <input type="hidden" id="sppd-edit-id" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Tanggal</label>
+              <input type="date" id="sppd-tanggal" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">No. SPP</label>
+              <input type="text" id="sppd-nomor" placeholder="090/012/SPP/2026" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Jenis Transaksi</label>
+              <select id="sppd-jenis" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:border-sky-500 focus:outline-none">
+                <option value="Masuk">Masuk (Saldo Masuk)</option>
+                <option value="Keluar" selected>Keluar (Saldo Keluar)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Saldo Keluar (Rp)</label>
+              <input type="number" id="sppd-keluar" value="0" min="0" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Saldo Masuk (Rp)</label>
+              <input type="number" id="sppd-masuk" value="0" min="0" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Keterangan</label>
+              <input type="text" id="sppd-keterangan" placeholder="Tujuan perjalanan / uang harian / pencairan..." class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <!-- Daftar Nama Dinamis (Bisa > 10 Nama) -->
+          <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <label class="block text-xs font-bold text-slate-700">
+                  Nama Pelaksana / Penerima (<span id="sppd-nama-count" class="text-sky-700">1</span> nama — bisa tambah &gt; 10 nama)
+                </label>
+                <p class="text-[11px] text-slate-500">Klik <strong>+ Tambah Nama</strong> untuk menambah baris nama baru, atau isi beberapa nama sekaligus dipisah koma/enter.</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="btn-tambah-nama-sppd" class="cursor-pointer rounded-lg bg-gradient-to-r from-teal-600 to-sky-600 hover:opacity-95 text-white text-xs font-bold px-3 py-2 shadow-sm transition">
+                  + Tambah Nama
+                </button>
+                <button type="button" id="btn-tambah-5-nama-sppd" class="cursor-pointer rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-bold px-3 py-2 transition">
+                  +5 Baris
+                </button>
+              </div>
+            </div>
+            <div id="sppd-nama-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+          </div>
+
+          <div class="rounded-xl bg-gradient-to-r from-teal-50 via-sky-50 to-indigo-50 border border-dashed border-sky-300 px-4 py-2.5 text-sm">
+            Perubahan Saldo Transaksi Ini: <strong id="sppd-preview" class="text-sky-800">Rp 0</strong>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="submit" id="btn-submit-sppd" class="cursor-pointer rounded-xl bg-gradient-to-r from-teal-600 via-sky-600 to-indigo-600 hover:from-teal-700 hover:to-indigo-700 text-white text-sm font-bold px-5 py-2.5 shadow transition">
+              Simpan Transaksi SPPD / Kas
+            </button>
+            <button type="button" id="batal-sppd" class="cursor-pointer hidden rounded-xl bg-slate-500 hover:bg-slate-600 text-white text-sm font-bold px-4 py-2.5 transition">
+              Batal Edit
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="print-card rounded-2xl bg-white/90 backdrop-blur border border-slate-200/80 p-6 shadow-lg space-y-4">
+        <div class="hidden print:block mb-3"><h2 class="text-lg font-bold text-slate-900">BUKU KAS SPPD / PERJALANAN DINAS</h2></div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-xl p-4 bg-gradient-to-br from-rose-50 to-orange-50 border border-rose-200/70">
+            <span class="text-xs font-bold text-rose-700">Total Saldo Keluar</span>
+            <div id="rekap-sppd-keluar" class="text-base font-bold text-slate-800 mt-1">Rp 0</div>
+          </div>
+          <div class="rounded-xl p-4 bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200/70">
+            <span class="text-xs font-bold text-emerald-700">Total Saldo Masuk</span>
+            <div id="rekap-sppd-masuk" class="text-base font-bold text-slate-800 mt-1">Rp 0</div>
+          </div>
+          <div class="rounded-xl p-4 bg-gradient-to-br from-sky-50 to-indigo-50 border border-sky-200/70">
+            <span class="text-xs font-bold text-sky-700">Sisa Saldo Akhir</span>
+            <div id="rekap-sppd-saldo" class="text-base font-bold text-slate-800 mt-1">Rp 0</div>
+          </div>
+        </div>
+
+        <div class="no-print flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2">
+            <select id="filter-sppd-jenis" class="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
+              <option value="">Semua Arus Kas</option>
+              <option value="Masuk">Saldo Masuk</option>
+              <option value="Keluar">Saldo Keluar</option>
+            </select>
+            <input type="text" id="cari-sppd" placeholder="Cari no. SPP / nama / keterangan..." class="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white" />
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="window.__cetakKegiatan('sppd')" class="cursor-pointer rounded-xl bg-gradient-to-r from-slate-700 to-slate-900 text-white text-sm font-bold px-4 py-2 shadow hover:opacity-95 transition">
+              Print Kas SPPD
+            </button>
+            <button type="button" onclick="window.__downloadCSVKegiatan('sppd')" class="cursor-pointer rounded-xl bg-gradient-to-r from-sky-600 to-blue-700 text-white text-sm font-bold px-4 py-2 shadow hover:opacity-95 transition">
+              Download CSV
+            </button>
+            <button type="button" onclick="window.__downloadExcelKegiatan('sppd')" class="cursor-pointer rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 text-white text-sm font-bold px-4 py-2 shadow hover:opacity-95 transition">
+              Download Excel
+            </button>
+          </div>
+        </div>
+
+        <h3 class="text-base font-bold text-slate-800">Daftar Kas SPPD &amp; Saldo Berjalan</h3>
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-sm border-collapse bg-white">
+            <thead class="bg-gradient-to-r from-sky-100 via-teal-50 to-indigo-100 text-slate-800">
+              <tr>
+                <th class="p-3 text-center border-b w-14">Nomor</th>
+                <th class="p-3 text-left border-b">Tanggal</th>
+                <th class="p-3 text-left border-b">No. SPP</th>
+                <th class="p-3 text-left border-b">Nama</th>
+                <th class="p-3 text-right border-b">Saldo Keluar</th>
+                <th class="p-3 text-right border-b">Saldo Masuk</th>
+                <th class="p-3 text-right border-b">Sisa</th>
+                <th class="p-3 text-left border-b">Keterangan</th>
+                <th class="no-print p-3 text-left border-b">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-sppd" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
       </div>
@@ -703,6 +847,10 @@
     btnKunciApp.addEventListener("click", kunciAplikasi);
 
     const rupiah = (angka) => "Rp " + Math.round(Number(angka) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    const formatSaldo = (angka) => {
+      const val = Math.round(Number(angka) || 0);
+      return val < 0 ? `(${rupiah(Math.abs(val))})` : rupiah(val);
+    };
     const esc = (str) => String(str ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     const cleanNum = (val, fallback = 0) => {
       if (typeof val === "number" && Number.isFinite(val)) return val;
@@ -745,8 +893,10 @@
     }
     tabBtns.forEach((b) => b.addEventListener("click", () => setTab(b.dataset.tab)));
 
-    let suratData = [], rkpData = [], asetData = [], apbData = [];
-    document.getElementById("surat-tanggal").value = new Date().toISOString().slice(0, 10);
+    let suratData = [], rkpData = [], asetData = [], apbData = [], sppdData = [];
+    const todayIso = new Date().toISOString().slice(0, 10);
+    document.getElementById("surat-tanggal").value = todayIso;
+    document.getElementById("sppd-tanggal").value = todayIso;
 
     // ==================== 1. AGENDA SURAT ====================
     const formSurat = document.getElementById("form-surat");
@@ -1545,16 +1695,19 @@
     document.getElementById("filter-aset-kondisi").addEventListener("change", renderAset);
     document.getElementById("cari-aset").addEventListener("input", renderAset);
 
-    // ==================== 4. APBDES (UPLOAD EXCEL, TEMPLATE, REKAP & DETAIL) ====================
+    // ==================== 4. APBDES (TANPA HARGA SATUAN & WARNA SEMULA/PERUBAHAN/SELISIH) ====================
     const formApb = document.getElementById("form-apb");
     const batalApb = document.getElementById("batal-apb");
     const updateApbPreview = () => {
-      const v = parseFloat(document.getElementById("apb-vol").value) || 0;
-      const h = parseInt(document.getElementById("apb-harga").value, 10) || 0;
-      document.getElementById("apb-preview").textContent = rupiah(Math.round(v * h));
+      const s = parseInt(document.getElementById("apb-semula").value, 10) || 0;
+      const u = parseInt(document.getElementById("apb-perubahan").value, 10) || 0;
+      const sel = u - s;
+      document.getElementById("apb-preview-semula").textContent = rupiah(s);
+      document.getElementById("apb-preview").textContent = rupiah(u);
+      document.getElementById("apb-preview-selisih").textContent = sel < 0 ? `(${rupiah(Math.abs(sel))})` : rupiah(sel);
     };
-    document.getElementById("apb-vol").addEventListener("input", updateApbPreview);
-    document.getElementById("apb-harga").addEventListener("input", updateApbPreview);
+    document.getElementById("apb-semula").addEventListener("input", updateApbPreview);
+    document.getElementById("apb-perubahan").addEventListener("input", updateApbPreview);
 
     const normalizeApbPos = (val) => {
       const raw = String(val || "").toLowerCase().trim();
@@ -1644,7 +1797,6 @@
           sumber_dana: sumber,
           volume: 1,
           satuan: "paket",
-          harga_satuan: perubahan,
           jumlah_anggaran: perubahan,
           anggaran_semula: semula,
           anggaran_perubahan: perubahan
@@ -1665,9 +1817,9 @@
           "Uraian": "Hasil Usaha Desa / Tanah Kas Desa",
           "Sumber Dana": "PAD",
           "Anggaran Semula (Rp)": 50000000,
+          "Anggaran Perubahan (Rp)": 55000000,
           "Volume": 1,
-          "Satuan": "tahun",
-          "Harga Satuan": 55000000
+          "Satuan": "tahun"
         },
         {
           "Tahun": 2026,
@@ -1677,9 +1829,9 @@
           "Uraian": "Pembangunan Rabat Beton Jalan Lingkungan",
           "Sumber Dana": "DD",
           "Anggaran Semula (Rp)": 100000000,
+          "Anggaran Perubahan (Rp)": 120000000,
           "Volume": 1,
-          "Satuan": "paket",
-          "Harga Satuan": 120000000
+          "Satuan": "paket"
         }
       ];
       const ws = window.XLSX.utils.json_to_sheet(templateRows);
@@ -1728,14 +1880,11 @@
               const vol = Number.isFinite(volRaw) && volRaw >= 0 ? volRaw : 1;
               const satuan = String(pickCol(r, ["Satuan"]) || "paket").trim() || "paket";
 
-              let harga = parseNilaiRupiah(pickCol(r, ["Harga Satuan Perubahan (Rp)", "Harga Satuan", "Harga"]));
               const rawUbah = String(pickCol(r, ["Anggaran Perubahan (Rp)", "Perubahan (Rp)", "Perubahan", "Jumlah Anggaran", "Jumlah"])).trim();
               let ubah = rawUbah !== "" ? parseNilaiRupiah(rawUbah) : semula;
-
-              if (!ubah && (vol > 0 || harga > 0)) {
-                ubah = Math.round(vol * harga);
-              } else if (ubah && !harga && vol > 0) {
-                harga = Math.round(ubah / vol);
+              if (!ubah && vol > 0) {
+                const legacyHarga = parseNilaiRupiah(pickCol(r, ["Harga Satuan Perubahan (Rp)", "Harga Satuan", "Harga"]));
+                if (legacyHarga > 0) ubah = Math.round(vol * legacyHarga);
               }
 
               const tahunRaw = parseInt(String(pickCol(r, ["Tahun Anggaran", "Tahun"]) || "").replace(/[^\d]/g, ""), 10);
@@ -1750,7 +1899,6 @@
                 sumber_dana: String(pickCol(r, ["Sumber Dana", "Sumber"]) || "ADD").trim() || "ADD",
                 volume: vol,
                 satuan,
-                harga_satuan: harga,
                 jumlah_anggaran: ubah,
                 anggaran_semula: semula,
                 anggaran_perubahan: ubah
@@ -1809,6 +1957,321 @@
         return true;
       });
     }
+
+    // ==================== 5. BUKU KAS SPPD, NAMA DINAMIS (>10 NAMA) & SISA SALDO ====================
+    const formSppd = document.getElementById("form-sppd");
+    const batalSppd = document.getElementById("batal-sppd");
+    const namaListEl = document.getElementById("sppd-nama-list");
+    const namaCountEl = document.getElementById("sppd-nama-count");
+    const btnTambahNamaSppd = document.getElementById("btn-tambah-nama-sppd");
+    const btnTambah5NamaSppd = document.getElementById("btn-tambah-5-nama-sppd");
+
+    function refreshNamaCounter() {
+      const rows = namaListEl.querySelectorAll("[data-nama-row]");
+      namaCountEl.textContent = String(rows.length);
+      rows.forEach((row, idx) => {
+        const badge = row.querySelector("[data-nama-index]");
+        if (badge) badge.textContent = `${idx + 1}.`;
+        const delBtn = row.querySelector("[data-btn-hapus-nama]");
+        if (delBtn) delBtn.classList.toggle("hidden", rows.length <= 1);
+      });
+    }
+
+    function addNamaInputRow(initialVal = "", focusNew = false) {
+      const row = document.createElement("div");
+      row.setAttribute("data-nama-row", "1");
+      row.className = "flex items-center gap-1.5 bg-white rounded-lg border border-slate-300 px-2.5 py-1.5 focus-within:border-sky-500";
+
+      const idxSpan = document.createElement("span");
+      idxSpan.setAttribute("data-nama-index", "1");
+      idxSpan.className = "text-xs font-bold text-slate-400 select-none w-5 shrink-0";
+
+      const input = document.createElement("input");
+      input.type = "text";
+      input.value = initialVal;
+      input.placeholder = "Nama lengkap...";
+      input.className = "sppd-nama-input w-full text-sm bg-transparent focus:outline-none";
+
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.setAttribute("data-btn-hapus-nama", "1");
+      delBtn.title = "Hapus baris nama";
+      delBtn.className = "cursor-pointer text-xs font-bold text-rose-500 hover:text-rose-700 px-1 shrink-0";
+      delBtn.textContent = "×";
+      delBtn.addEventListener("click", () => {
+        if (namaListEl.querySelectorAll("[data-nama-row]").length > 1) {
+          row.remove();
+          refreshNamaCounter();
+        }
+      });
+
+      row.appendChild(idxSpan);
+      row.appendChild(input);
+      row.appendChild(delBtn);
+      namaListEl.appendChild(row);
+      refreshNamaCounter();
+      if (focusNew) input.focus();
+      return input;
+    }
+
+    function setNamaInputs(namesArray) {
+      namaListEl.innerHTML = "";
+      const list = Array.isArray(namesArray) && namesArray.length ? namesArray : [""];
+      list.forEach((nm) => addNamaInputRow(nm, false));
+      refreshNamaCounter();
+    }
+
+    function collectNamaInputs() {
+      const inputs = Array.from(namaListEl.querySelectorAll(".sppd-nama-input"));
+      const collected = [];
+      inputs.forEach((inp) => {
+        const raw = String(inp.value || "");
+        raw.split(/[\n,;]+/).forEach((part) => {
+          const clean = part.trim();
+          if (clean) collected.push(clean);
+        });
+      });
+      return collected;
+    }
+
+    btnTambahNamaSppd.addEventListener("click", () => addNamaInputRow("", true));
+    btnTambah5NamaSppd.addEventListener("click", () => {
+      for (let i = 0; i < 5; i++) addNamaInputRow("", i === 0);
+    });
+
+    setNamaInputs([""]);
+
+    const normalizeSppdJenis = (val, masukVal = 0, keluarVal = 0) => {
+      const raw = String(val || "").toLowerCase().trim();
+      if (raw === "masuk" || raw.includes("masuk")) return "Masuk";
+      if (raw === "keluar" || raw.includes("keluar")) return "Keluar";
+      return masukVal > 0 && keluarVal === 0 ? "Masuk" : "Keluar";
+    };
+
+    const extractSppdNames = (d) => {
+      if (Array.isArray(d.daftar_nama) && d.daftar_nama.length) {
+        return d.daftar_nama.map((x) => String(x || "").trim()).filter(Boolean);
+      }
+      const raw = String(d.nama || d.pelaksana_tujuan || d.pelaksana || d.tujuan || "").trim();
+      if (!raw) return [];
+      return raw.split(/[\n,;]+/).map((s) => s.trim()).filter(Boolean);
+    };
+
+    const getSppdAmounts = (d) => {
+      const jenis = normalizeSppdJenis(d.jenis, Number(d.uang_masuk) || 0, Number(d.uang_keluar) || 0);
+      let masuk = Math.max(0, Math.round(Number(d.uang_masuk) || 0));
+      let keluar = Math.max(0, Math.round(Number(d.uang_keluar) || 0));
+      if (masuk === 0 && keluar === 0 && Number(d.total_biaya) > 0) {
+        const tot = Math.max(0, Math.round(Number(d.total_biaya) || 0));
+        if (jenis === "Masuk") masuk = tot;
+        else keluar = tot;
+      }
+      if (jenis === "Masuk" && masuk === 0 && keluar > 0) {
+        masuk = keluar;
+        keluar = 0;
+      } else if (jenis === "Keluar" && keluar === 0 && masuk > 0) {
+        keluar = masuk;
+        masuk = 0;
+      }
+      return { jenis, masuk, keluar };
+    };
+
+    const updateSppdPreview = () => {
+      const k = Math.max(0, parseInt(document.getElementById("sppd-keluar").value, 10) || 0);
+      const m = Math.max(0, parseInt(document.getElementById("sppd-masuk").value, 10) || 0);
+      const net = m - k;
+      document.getElementById("sppd-preview").textContent = formatSaldo(net);
+    };
+
+    document.getElementById("sppd-jenis").addEventListener("change", (e) => {
+      const jenis = e.target.value;
+      const mInput = document.getElementById("sppd-masuk");
+      const kInput = document.getElementById("sppd-keluar");
+      if (jenis === "Masuk" && (parseInt(mInput.value, 10) || 0) === 0 && (parseInt(kInput.value, 10) || 0) > 0) {
+        mInput.value = kInput.value;
+        kInput.value = 0;
+      } else if (jenis === "Keluar" && (parseInt(kInput.value, 10) || 0) === 0 && (parseInt(mInput.value, 10) || 0) > 0) {
+        kInput.value = mInput.value;
+        mInput.value = 0;
+      }
+      updateSppdPreview();
+    });
+    document.getElementById("sppd-masuk").addEventListener("input", updateSppdPreview);
+    document.getElementById("sppd-keluar").addEventListener("input", updateSppdPreview);
+
+    formSppd.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById("sppd-edit-id").value;
+      const jenis = document.getElementById("sppd-jenis").value;
+      const saldoKeluar = Math.max(0, parseInt(document.getElementById("sppd-keluar").value, 10) || 0);
+      const saldoMasuk = Math.max(0, parseInt(document.getElementById("sppd-masuk").value, 10) || 0);
+      const daftarNama = collectNamaInputs();
+
+      if (!daftarNama.length) {
+        showNotif("Isi minimal 1 nama pada kolom Nama.");
+        namaListEl.querySelector(".sppd-nama-input")?.focus();
+        return;
+      }
+
+      const payload = {
+        tanggal: document.getElementById("sppd-tanggal").value,
+        nomor_sppd: document.getElementById("sppd-nomor").value.trim(),
+        daftar_nama: daftarNama,
+        nama: daftarNama.join(", "),
+        jenis,
+        uang_keluar: saldoKeluar,
+        uang_masuk: saldoMasuk,
+        keterangan: document.getElementById("sppd-keterangan").value.trim(),
+        total_biaya: jenis === "Masuk" ? saldoMasuk : saldoKeluar
+      };
+
+      try {
+        if (editId) {
+          await updateDoc(doc(db, "sppd_perjalanan", editId), payload);
+          showNotif("Data SPPD / Kas diperbarui & saldo disinkronkan di Firestore.");
+        } else {
+          await addDoc(collection(db, "sppd_perjalanan"), { ...payload, created_at: serverTimestamp() });
+          showNotif("Data SPPD / Kas tersimpan & saldo diperbarui di Firestore.");
+        }
+        resetSppdForm();
+      } catch (err) {
+        console.error(err);
+        showNotif("Gagal menyimpan data SPPD / Kas.");
+      }
+    });
+
+    function resetSppdForm() {
+      formSppd.reset();
+      document.getElementById("sppd-edit-id").value = "";
+      document.getElementById("sppd-tanggal").value = new Date().toISOString().slice(0, 10);
+      document.getElementById("sppd-jenis").value = "Keluar";
+      document.getElementById("sppd-keluar").value = 0;
+      document.getElementById("sppd-masuk").value = 0;
+      setNamaInputs([""]);
+      document.getElementById("judul-form-sppd").textContent = "Form Input & Edit SPPD / Kas";
+      document.getElementById("btn-submit-sppd").textContent = "Simpan Transaksi SPPD / Kas";
+      batalSppd.classList.add("hidden");
+      updateSppdPreview();
+    }
+    batalSppd.addEventListener("click", resetSppdForm);
+
+    function getSppdWithSaldo() {
+      const chronological = [...sppdData].sort((a, b) => {
+        const tglA = String(a.tanggal || "");
+        const tglB = String(b.tanggal || "");
+        if (tglA !== tglB) return tglA.localeCompare(tglB);
+        const cA = Number(a.created_at?.seconds ?? a.created_at?.toMillis?.() ?? 0);
+        const cB = Number(b.created_at?.seconds ?? b.created_at?.toMillis?.() ?? 0);
+        if (cA !== cB) return cA - cB;
+        return String(a.id || "").localeCompare(String(b.id || ""));
+      });
+
+      let saldo = 0;
+      let totalMasuk = 0;
+      let totalKeluar = 0;
+
+      const itemsWithSaldo = chronological.map((d, idx) => {
+        const { jenis, masuk, keluar } = getSppdAmounts(d);
+        saldo = saldo + masuk - keluar;
+        totalMasuk += masuk;
+        totalKeluar += keluar;
+        const names = extractSppdNames(d);
+        return {
+          ...d,
+          nomor_urut: idx + 1,
+          tanggal: d.tanggal || "",
+          nomor_sppd: d.nomor_sppd || "",
+          daftar_nama: names,
+          nama: names.join(", "),
+          jenis,
+          uang_keluar: keluar,
+          uang_masuk: masuk,
+          sisa_saldo: saldo,
+          keterangan: d.keterangan || d.maksud || ""
+        };
+      });
+
+      return {
+        items: itemsWithSaldo,
+        totalMasuk,
+        totalKeluar,
+        sisaSaldoAkhir: saldo
+      };
+    }
+
+    function getFilteredSppdRows() {
+      const fJenis = document.getElementById("filter-sppd-jenis").value;
+      const fCari = document.getElementById("cari-sppd").value.toLowerCase().trim();
+      const { items } = getSppdWithSaldo();
+      return items.filter((d) => {
+        if (fJenis && d.jenis !== fJenis) return false;
+        if (fCari && !`${d.nomor_urut} ${d.tanggal} ${d.nomor_sppd} ${d.nama} ${d.jenis} ${d.keterangan}`.toLowerCase().includes(fCari)) return false;
+        return true;
+      });
+    }
+
+    function renderSppd() {
+      const { totalMasuk, totalKeluar, sisaSaldoAkhir } = getSppdWithSaldo();
+      const rows = getFilteredSppdRows();
+
+      document.getElementById("sum-sppd").textContent = formatSaldo(sisaSaldoAkhir);
+      document.getElementById("rekap-sppd-keluar").textContent = rupiah(totalKeluar);
+      document.getElementById("rekap-sppd-masuk").textContent = rupiah(totalMasuk);
+      document.getElementById("rekap-sppd-saldo").textContent = formatSaldo(sisaSaldoAkhir);
+
+      const tbody = document.getElementById("tbody-sppd");
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="9" class="p-4 text-center text-slate-500">Belum ada data SPPD / Kas.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map((d) => {
+        const names = d.daftar_nama && d.daftar_nama.length ? d.daftar_nama : ["-"];
+        const namaHtml = names.length > 1
+          ? `<div class="space-y-0.5">${names.map((nm, nIdx) => `<div class="text-xs leading-snug"><span class="font-bold text-slate-400">${nIdx + 1}.</span> <span class="font-semibold text-slate-800">${esc(nm)}</span></div>`).join("")}</div>`
+          : `<span class="font-semibold text-slate-800">${esc(names[0])}</span>`;
+
+        return `
+          <tr class="hover:bg-sky-50/60 align-top">
+            <td class="p-3 text-center font-bold text-slate-600">${d.nomor_urut}</td>
+            <td class="p-3 whitespace-nowrap">${esc(d.tanggal)}</td>
+            <td class="p-3 font-medium whitespace-nowrap">${esc(d.nomor_sppd)}</td>
+            <td class="p-3 min-w-[200px]">${namaHtml}</td>
+            <td class="p-3 text-right font-semibold text-rose-700 whitespace-nowrap">${rupiah(d.uang_keluar)}</td>
+            <td class="p-3 text-right font-semibold text-emerald-700 whitespace-nowrap">${rupiah(d.uang_masuk)}</td>
+            <td class="p-3 text-right font-bold whitespace-nowrap">${formatSaldo(d.sisa_saldo)}</td>
+            <td class="p-3">${esc(d.keterangan || "-")}</td>
+            <td class="no-print p-3 whitespace-nowrap space-x-1">
+              <button type="button" onclick="window.editSppd('${esc(d.id)}')" class="cursor-pointer px-2.5 py-1 rounded-md text-xs font-bold text-white bg-gradient-to-r from-teal-600 to-sky-600 hover:opacity-90">Edit</button>
+              <button type="button" onclick="window.hapusDoc('sppd_perjalanan','${esc(d.id)}','Data SPPD / Kas dihapus & saldo diperbarui.')" class="cursor-pointer px-2.5 py-1 rounded-md text-xs font-bold text-white bg-gradient-to-r from-rose-600 to-red-600 hover:opacity-90">Hapus</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    window.editSppd = (id) => {
+      const d = sppdData.find((x) => x.id === id);
+      if (!d) return showNotif("Data SPPD / Kas tidak ditemukan.");
+      const { jenis, masuk, keluar } = getSppdAmounts(d);
+      const names = extractSppdNames(d);
+      document.getElementById("sppd-edit-id").value = d.id;
+      document.getElementById("sppd-tanggal").value = d.tanggal || "";
+      document.getElementById("sppd-nomor").value = d.nomor_sppd || "";
+      document.getElementById("sppd-jenis").value = jenis;
+      document.getElementById("sppd-keluar").value = keluar;
+      document.getElementById("sppd-masuk").value = masuk;
+      setNamaInputs(names.length ? names : [""]);
+      document.getElementById("sppd-keterangan").value = d.keterangan || d.maksud || "";
+      document.getElementById("judul-form-sppd").textContent = `Edit SPPD / Kas: ${d.nomor_sppd || ""}`;
+      document.getElementById("btn-submit-sppd").textContent = "Update Transaksi SPPD / Kas";
+      batalSppd.classList.remove("hidden");
+      updateSppdPreview();
+      fokusKeForm("card-form-sppd", "sppd-nomor");
+    };
+
+    document.getElementById("filter-sppd-jenis").addEventListener("change", renderSppd);
+    document.getElementById("cari-sppd").addEventListener("input", renderSppd);
 
     function buildExportDataByKegiatan(kegiatan) {
       if (kegiatan === "surat") {
@@ -1932,6 +2395,40 @@
         return { rows, baseName: `Inventaris_Aset${suffix}`, sheetName: "InventarisAset", label: `Inventaris Aset (${fKib || "Semua"})` };
       }
 
+      if (kegiatan === "sppd") {
+        const rowsList = getFilteredSppdRows();
+        const { sisaSaldoAkhir } = getSppdWithSaldo();
+        let totKeluar = 0, totMasuk = 0;
+        const rows = rowsList.map((d) => {
+          const k = Math.round(Number(d.uang_keluar) || 0);
+          const m = Math.round(Number(d.uang_masuk) || 0);
+          const s = Math.round(Number(d.sisa_saldo) || 0);
+          totKeluar += k;
+          totMasuk += m;
+          return {
+            Nomor: d.nomor_urut ?? "",
+            Tanggal: d.tanggal ?? "",
+            "No. SPP": d.nomor_sppd ?? "",
+            Nama: d.nama ?? "",
+            "Saldo Keluar": k,
+            "Saldo Masuk": m,
+            Sisa: s,
+            Keterangan: d.keterangan ?? ""
+          };
+        });
+        rows.push({
+          Nomor: "",
+          Tanggal: "",
+          "No. SPP": "",
+          Nama: "JUMLAH TOTAL",
+          "Saldo Keluar": totKeluar,
+          "Saldo Masuk": totMasuk,
+          Sisa: rowsList.length ? rowsList[rowsList.length - 1].sisa_saldo : sisaSaldoAkhir,
+          Keterangan: ""
+        });
+        return { rows, baseName: "Kas_SPPD", sheetName: "KasSPPD", label: "Kas SPPD" };
+      }
+
       const rowsList = getFilteredApbRows();
       let totSemula = 0, totUbah = 0, totSelisih = 0;
       const rows = rowsList.map((d) => {
@@ -1950,7 +2447,6 @@
           "Sumber Dana": d.sumber_dana ?? "",
           Volume: Number(d.volume) || 0,
           Satuan: d.satuan ?? "",
-          "Harga Satuan": Math.round(Number(d.harga_satuan) || 0),
           "Semula (Rp)": s,
           "Perubahan (Rp)": u,
           "Selisih (Rp)": sel
@@ -1965,7 +2461,6 @@
         "Sumber Dana": "",
         Volume: "",
         Satuan: "",
-        "Harga Satuan": "",
         "Semula (Rp)": totSemula,
         "Perubahan (Rp)": totUbah,
         "Selisih (Rp)": totSelisih
@@ -2058,8 +2553,8 @@
       e.preventDefault();
       const editId = document.getElementById("apb-edit-id").value;
       const vol = Math.max(0, parseFloat(document.getElementById("apb-vol").value) || 0);
-      const harga = Math.max(0, parseInt(document.getElementById("apb-harga").value, 10) || 0);
-      const ubah = Math.round(vol * harga);
+      const semula = Math.max(0, parseInt(document.getElementById("apb-semula").value, 10) || 0);
+      const ubah = Math.max(0, parseInt(document.getElementById("apb-perubahan").value, 10) || 0);
       const payload = {
         tahun: parseInt(document.getElementById("apb-tahun").value, 10) || 2026,
         jenis_pos: document.getElementById("apb-pos").value,
@@ -2069,9 +2564,8 @@
         sumber_dana: document.getElementById("apb-sumber").value.trim() || "DDS",
         volume: vol,
         satuan: document.getElementById("apb-satuan").value.trim() || "paket",
-        harga_satuan: harga,
         jumlah_anggaran: ubah,
-        anggaran_semula: Math.max(0, parseInt(document.getElementById("apb-semula").value, 10) || 0),
+        anggaran_semula: semula,
         anggaran_perubahan: ubah
       };
       try {
@@ -2092,6 +2586,8 @@
     function resetApbForm() {
       formApb.reset();
       document.getElementById("apb-edit-id").value = "";
+      document.getElementById("apb-semula").value = 0;
+      document.getElementById("apb-perubahan").value = 0;
       document.getElementById("judul-form-apb").textContent = "Input Pos Anggaran APBDes (Murni & Perubahan)";
       document.getElementById("btn-submit-apb").textContent = "Simpan Pos APBDes";
       batalApb.classList.add("hidden");
@@ -2112,13 +2608,13 @@
       const surplus = pUbah - bUbah;
 
       document.getElementById("sum-apb").textContent = rupiah(bUbah);
-      document.getElementById("rekap-pendapatan").textContent = `${rupiah(pSemula)} / ${rupiah(pUbah)}`;
-      document.getElementById("rekap-belanja").textContent = `${rupiah(bSemula)} / ${rupiah(bUbah)}`;
+      document.getElementById("rekap-pendapatan").innerHTML = `<span class="text-slate-900">${rupiah(pSemula)}</span> / <span class="text-emerald-700">${rupiah(pUbah)}</span>`;
+      document.getElementById("rekap-belanja").innerHTML = `<span class="text-slate-900">${rupiah(bSemula)}</span> / <span class="text-emerald-700">${rupiah(bUbah)}</span>`;
       document.getElementById("rekap-surplus").textContent = surplus < 0 ? `(${rupiah(Math.abs(surplus))})` : rupiah(surplus);
 
       const tbody = document.getElementById("tbody-apb");
       if (!rows.length) {
-        tbody.innerHTML = `<tr><td colspan="13" class="p-4 text-center text-slate-500">Belum ada data pos anggaran APBDes.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="12" class="p-4 text-center text-slate-500">Belum ada data pos anggaran APBDes.</td></tr>`;
         return;
       }
 
@@ -2139,10 +2635,9 @@
             <td class="p-3">${esc(d.sumber_dana)}</td>
             <td class="p-3 text-right">${esc(d.volume)}</td>
             <td class="p-3">${esc(d.satuan)}</td>
-            <td class="p-3 text-right">${rupiah(d.harga_satuan)}</td>
-            <td class="p-3 text-right">${rupiah(s)}</td>
-            <td class="p-3 text-right font-bold">${rupiah(u)}</td>
-            <td class="p-3 text-right">${sel < 0 ? `(${rupiah(Math.abs(sel))})` : rupiah(sel)}</td>
+            <td class="p-3 text-right font-semibold text-slate-900">${rupiah(s)}</td>
+            <td class="p-3 text-right font-bold text-emerald-700">${rupiah(u)}</td>
+            <td class="p-3 text-right font-semibold text-rose-700">${sel < 0 ? `(${rupiah(Math.abs(sel))})` : rupiah(sel)}</td>
             <td class="no-print p-3 whitespace-nowrap space-x-1">
               <button type="button" onclick="window.editApb('${esc(d.id)}')" class="cursor-pointer px-2.5 py-1 rounded-md text-xs font-bold text-white bg-gradient-to-r from-teal-600 to-sky-600 hover:opacity-90">Edit</button>
               <button type="button" onclick="window.hapusDoc('apbdes_anggaran','${esc(d.id)}','Pos APBDes dihapus.')" class="cursor-pointer px-2.5 py-1 rounded-md text-xs font-bold text-white bg-gradient-to-r from-rose-600 to-red-600 hover:opacity-90">Hapus</button>
@@ -2163,9 +2658,9 @@
       document.getElementById("apb-uraian").value = d.uraian || "";
       document.getElementById("apb-sumber").value = d.sumber_dana || "DDS";
       document.getElementById("apb-semula").value = cleanNum(d.anggaran_semula, 0);
+      document.getElementById("apb-perubahan").value = cleanNum(d.anggaran_perubahan, 0);
       document.getElementById("apb-vol").value = cleanNum(d.volume, 1);
       document.getElementById("apb-satuan").value = d.satuan || "paket";
-      document.getElementById("apb-harga").value = cleanNum(d.harga_satuan, 0);
       document.getElementById("judul-form-apb").textContent = "Edit Pos Anggaran APBDes";
       document.getElementById("btn-submit-apb").textContent = "Update Pos APBDes";
       batalApb.classList.remove("hidden");
@@ -2207,6 +2702,11 @@
     onSnapshot(query(collection(db, "apbdes_anggaran"), orderBy("kode_rekening", "asc")), (snap) => {
       apbData = snap.docs.map((docSnap) => ({ id: docSnap.id, ...docSnap.data() }));
       renderApb();
+    });
+
+    onSnapshot(query(collection(db, "sppd_perjalanan"), orderBy("tanggal", "asc")), (snap) => {
+      sppdData = snap.docs.map((docSnap) => ({ id: docSnap.id, ...docSnap.data() }));
+      renderSppd();
     });
   </script>
 </body>
